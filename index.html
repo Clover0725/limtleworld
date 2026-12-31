@@ -162,7 +162,7 @@ $('go').addEventListener('click',send);$('see').addEventListener('click',results
 {let hits=0,last=0;$('undo').addEventListener('click',async()=>{
   const now=Date.now();hits=now-last>2500?1:hits+1;last=now;if(hits<5||busy||!voted)return;
   hits=0;busy=true;$('rn').textContent='표를 취소하는 중입니다.';
-  try{await(await connect()).undo();voted=false;busy=false;v={};keep();show('vote')}
+  try{await(await connect()).undo();localStorage.removeItem(KEY);history.scrollRestoration='manual';location.reload()} // 처음 들어온 것과 똑같이
   catch(e){console.error(e);busy=false;$('rn').textContent=closed()?'마감되어 표를 취소할 수 없습니다.':'표를 취소하지 못했습니다. 표는 그대로 있습니다.'}
 })}
 $('quote').innerHTML=[...'단테는 웃고 있다.'].map((c,i)=>`<i aria-hidden="true" style="--i:${i}">${c===' '?'&nbsp;':c}</i>`).join('');
