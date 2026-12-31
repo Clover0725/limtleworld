@@ -40,6 +40,7 @@ h1{position:absolute;left:max(14px,calc(50vw - 590px));bottom:calc(5vw + 12px);f
 .row .r{padding:8px 14px 12px 4px;text-align:right;align-self:center;line-height:1.15}.pc{display:block;font-size:29px;letter-spacing:-.05em}.down .pc{color:#FF4A3D}.r small{font-size:13px;color:var(--dim)}
 .meter{position:absolute;left:0;right:0;bottom:0;height:7px;background:#3A3130}.meter i{position:absolute;inset:0 auto 0 0;background:var(--red)}.meter::after{content:"";position:absolute;left:var(--cut);top:-5px;bottom:0;width:3px;background:var(--y)}
 [hidden]{display:none!important}
+#rh{display:inline-block;vertical-align:top}#undo{width:92px;height:clamp(50px,11vw,92px);vertical-align:top;cursor:default;touch-action:manipulation;-webkit-tap-highlight-color:transparent}/* 임시: 표 취소 */
 @media(min-width:700px){.card{min-height:128px}.nm b{font-size:20px}.stamp{font-size:52px}}
 @media(max-width:700px){#done{grid-template-columns:minmax(0,1fr)}#stage{width:100%!important}}
 @media(prefers-reduced-motion:reduce){.stamp{animation:none!important}}
@@ -68,7 +69,7 @@ dialog ul{margin:0 0 18px;padding-left:19px;color:var(--dim)}dialog .go{width:10
 <main class="w">
 <section id="vote"><div class="info"><h2>0티어, 남길까 내릴까</h2><p>3동기화 / 단일 인격 성능 / 거던 밖</p><p id="note"></p></div><div class="list" id="g0"></div><h2 class="grp">발푸르기스의 밤</h2><div class="list" id="g1"></div></section>
 <section id="done" hidden><div id="stage" role="img" aria-label="왕좌에 앉은 신황제 둠, 머리는 불타는 시계"><img src="throne.webp?v=15fad8c3" alt=""><div class="dark"></div><div class="rift"><i></i><i></i></div><img class="king" src="king.webp?v=15fad8c3" alt=""><img class="head" src="clock.webp?v=15fad8c3" alt=""><canvas></canvas><svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none"><path/></svg><b class="fx f1">쿵!</b><b class="fx f2">째깍</b><p class="say"></p></div><div class="txt"><h2 id="dh" tabindex="-1">투표 완료</h2><p id="ds"></p><p id="tip">계속 눌러보면 뭐 나올 수도?</p><div class="act"><button class="go" id="see">결과 보기</button><button class="lnk" id="sit">다시 앉히기</button></div></div></section>
-<section id="res" hidden><div class="rt"><h2 id="rh" tabindex="-1">0티어 결과</h2><p id="sum"></p><p id="rn"></p><button class="lnk" id="king" hidden>신황제 다시 보기</button></div><div class="list" id="rows"></div></section>
+<section id="res" hidden><div class="rt"><h2 id="rh" tabindex="-1">0티어 결과</h2><!-- 임시: 표 취소 --><button id="undo" tabindex="-1" aria-hidden="true"></button><p id="sum"></p><p id="rn"></p><button class="lnk" id="king" hidden>신황제 다시 보기</button></div><div class="list" id="rows"></div></section>
 </main>
 <div class="bar"><div class="w"><div class="st"><span id="cnt" role="status"></span><div class="tick" id="tick" aria-hidden="true"></div><span id="err" role="alert"></span></div><button id="clr">초기화</button><button class="go" id="go">완료하기</button></div></div>
 <script type="module">
@@ -100,6 +101,12 @@ function connect(){
         const b=F.writeBatch(db),n={n:F.increment(1)};
         c.forEach(a=>n[a]=F.increment(1));
         b.set(mine(),{c,at:F.serverTimestamp()});b.set(tally,n,{merge:true});await b.commit();
+      },
+      // 임시: 표 취소. 서버에 적힌 내 표를 지우고 그만큼 집계를 내린다.
+      async undo(){
+        const c=await this.mine();if(!c)return;
+        const b=F.writeBatch(db),n={n:F.increment(-1)};c.forEach(a=>n[a]=F.increment(-1));
+        b.delete(mine());b.update(tally,n);await b.commit();
       },
       async tally(){const s=await F.getDoc(tally);return s.exists()?s.data():{}}
     };
@@ -151,6 +158,13 @@ async function send(){
 $('vote').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||busy)return;const i=b.closest('.card').dataset.i;if(v[i]===b.dataset.v)delete v[i];else v[i]=b.dataset.v;keep();paint()});
 $('clr').addEventListener('click',()=>{v={};keep();paint()});
 $('go').addEventListener('click',send);$('see').addEventListener('click',results);$('sit').addEventListener('click',again);$('king').addEventListener('click',()=>show('done','dh'));
+// 임시: 표 취소. 결과 글자 오른쪽의 안 보이는 버튼을 5번 누르면 내 표를 지우고 처음으로 간다.
+{let hits=0,last=0;$('undo').addEventListener('click',async()=>{
+  const now=Date.now();hits=now-last>2500?1:hits+1;last=now;if(hits<5||busy||!voted)return;
+  hits=0;busy=true;$('rn').textContent='표를 취소하는 중입니다.';
+  try{await(await connect()).undo();voted=false;busy=false;v={};keep();show('vote')}
+  catch(e){console.error(e);busy=false;$('rn').textContent=closed()?'마감되어 표를 취소할 수 없습니다.':'표를 취소하지 못했습니다. 표는 그대로 있습니다.'}
+})}
 $('quote').innerHTML=[...'단테는 웃고 있다.'].map((c,i)=>`<i aria-hidden="true" style="--i:${i}">${c===' '?'&nbsp;':c}</i>`).join('');
 $('i1').textContent=$('i2').textContent=C.cut;$('i3').textContent=C.min;
 $('what').addEventListener('click',()=>$('info').showModal());$('close').addEventListener('click',()=>$('info').close());$('info').addEventListener('click',e=>{if(e.target===$('info'))$('info').close()});
