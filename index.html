@@ -46,7 +46,7 @@ h1{position:absolute;left:max(14px,calc(50vw - 590px));bottom:calc(5vw + 12px);f
 #stage{position:relative;width:min(100%,calc(72vh*.875));aspect-ratio:777/888;overflow:hidden;justify-self:center}
 #stage img{position:absolute;inset:0;width:100%;height:100%}#stage .head{inset:auto;left:23.8%;top:9.6%;width:45.05%;height:auto}#stage.live .king,#stage.live .head{display:none}
 #stage canvas,.lines,.dark,.rift,.rift i{position:absolute;inset:0;width:100%;height:100%}.dark{background:#000;opacity:0}.rift{visibility:hidden}.rift i{background:#C3150F}.rift i+i{background:#040203}
-.fx{position:absolute;opacity:0;font-size:clamp(44px,11vw,84px);line-height:1;color:var(--red);-webkit-text-stroke:10px #fff;paint-order:stroke fill}.f1{left:7%;top:62%;rotate:-14deg}.f2{right:7%;top:12%;rotate:12deg;font-size:clamp(34px,8vw,60px)}
+.fx{position:absolute;white-space:nowrap;opacity:0;font-size:clamp(44px,11vw,84px);line-height:1;color:var(--red);-webkit-text-stroke:10px #fff;paint-order:stroke fill}.f1{left:7%;top:62%;rotate:-14deg}.f2{right:7%;top:12%;rotate:12deg;font-size:clamp(34px,8vw,60px)}
 .say{position:absolute;left:0;right:0;bottom:5%;text-align:center;font:900 clamp(25px,6.4vw,42px)/1.2 "Noto Serif KR",Batang,serif;color:#fff;-webkit-text-stroke:7px #000;paint-order:stroke fill;opacity:0}
 #tip{color:var(--dim);margin-top:18px}#tip+.act{margin-top:6px}
 /* 첫 화면: 제목, 세로 대사, 설명 버튼 */
@@ -122,9 +122,9 @@ let sits=0,act=null,torn=false;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,ready=actor($('stage'),still).catch(e=>{console.error(e);return null}).then(a=>{act=a;if(!a)$('sit').hidden=$('tip').hidden=true;else if(view==='done')sit()});
 const calm=()=>{act?.stop();$('sit').disabled=false};
 const hint=on=>$('tip').style.visibility=on?'visible':'hidden';
-const sit=(n=0)=>{sits=n;torn=false;$('sit').disabled=false;$('sit').textContent='다시 앉히기';hint(n>0);act?.sit(n===3||n===4)};
+const sit=(n=0)=>{sits=n;torn=false;$('sit').disabled=false;$('sit').textContent='다시 앉히기';hint(n>0);act?.sit(n)};
 const rip=async()=>{torn=true;$('sit').disabled=true;hint(false);await act.rip();$('sit').disabled=false;$('sit').textContent='신황제 되살리기'};
-const again=()=>{if(torn)return sit();const n=sits+1;if(n>=5)return rip();sit(n)};
+const again=()=>{if(torn)return sit();const n=sits+1;if(n>=3)return rip();sit(n)};
 const show=(x,f)=>{view=x;paint();calm();if(x==='done')sit();$('king').hidden=!voted;scrollTo(0,0);if(f)$(f).focus({preventScroll:true})};
 async function results(){
   show('res','rh');$('rn').textContent='결과를 불러오는 중입니다.';$('rows').textContent='';$('sum').textContent='';
