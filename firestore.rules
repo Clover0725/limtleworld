@@ -1,0 +1,62 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // 집계: 자기 표와 함께, 그 표만큼만 올릴 수 있다.
+    match /rounds/{round} {
+      function myVote() { return /databases/$(db)/documents/rounds/$(round)/votes/$(request.auth.uid); }
+      function up(f, ch, now, was) { return !(f in ch) || now[f] == was.get(f, 0) + 1; }
+      // 바뀐 칸이 낸 표와 똑같고, 바뀐 칸은 모두 1씩만 늘었는지 본다.
+      function matches(c, now, was) {
+        let ch = now.diff(was).affectedKeys();
+        return ch == c.concat(['n']).toSet() && now.n == was.get('n', 0) + 1
+          && up('k0', ch, now, was) && up('d0', ch, now, was)
+          && up('k1', ch, now, was) && up('d1', ch, now, was)
+          && up('k2', ch, now, was) && up('d2', ch, now, was)
+          && up('k3', ch, now, was) && up('d3', ch, now, was)
+          && up('k4', ch, now, was) && up('d4', ch, now, was)
+          && up('k5', ch, now, was) && up('d5', ch, now, was)
+          && up('k6', ch, now, was) && up('d6', ch, now, was)
+          && up('k7', ch, now, was) && up('d7', ch, now, was)
+          && up('k8', ch, now, was) && up('d8', ch, now, was)
+          && up('k9', ch, now, was) && up('d9', ch, now, was)
+          && up('k10', ch, now, was) && up('d10', ch, now, was)
+          && up('k11', ch, now, was) && up('d11', ch, now, was)
+          && up('k12', ch, now, was) && up('d12', ch, now, was)
+          && up('k13', ch, now, was) && up('d13', ch, now, was);
+      }
+      allow get: if true;
+      allow create, update: if round == 't0-1' && request.auth != null
+        && !exists(myVote()) && existsAfter(myVote())
+        && matches(getAfter(myVote()).data.c, request.resource.data, resource == null ? {} : resource.data);
+
+      // 표: 한 계정에 한 번, 고치거나 지울 수 없다.
+      match /votes/{uid} {
+        function okVote(c) {
+          return c is list && c.size() > 0 && c.size() <= 14 && c.toSet().hasOnly(['k0', 'd0', 'k1', 'd1', 'k2', 'd2', 'k3', 'd3', 'k4', 'd4', 'k5', 'd5', 'k6', 'd6', 'k7', 'd7', 'k8', 'd8', 'k9', 'd9', 'k10', 'd10', 'k11', 'd11', 'k12', 'd12', 'k13', 'd13'])
+            && !c.hasAll(['k0', 'd0'])
+            && !c.hasAll(['k1', 'd1'])
+            && !c.hasAll(['k2', 'd2'])
+            && !c.hasAll(['k3', 'd3'])
+            && !c.hasAll(['k4', 'd4'])
+            && !c.hasAll(['k5', 'd5'])
+            && !c.hasAll(['k6', 'd6'])
+            && !c.hasAll(['k7', 'd7'])
+            && !c.hasAll(['k8', 'd8'])
+            && !c.hasAll(['k9', 'd9'])
+            && !c.hasAll(['k10', 'd10'])
+            && !c.hasAll(['k11', 'd11'])
+            && !c.hasAll(['k12', 'd12'])
+            && !c.hasAll(['k13', 'd13']);
+        }
+        allow get: if request.auth != null && request.auth.uid == uid;
+        allow create: if round == 't0-1' && request.auth != null && request.auth.uid == uid
+          && request.time < timestamp.value(1799334000000)
+          && request.resource.data.keys().hasOnly(['c', 'at'])
+          && request.resource.data.at == request.time
+          && okVote(request.resource.data.c)
+          && getAfter(/databases/$(db)/documents/rounds/$(round)).data.n
+             == (exists(/databases/$(db)/documents/rounds/$(round)) ? get(/databases/$(db)/documents/rounds/$(round)).data.n : 0) + 1;
+      }
+    }
+  }
+}

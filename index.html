@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>림틀월드</title>
+<meta name="claude:search" content="림버스 컴퍼니 리세티어표의 0티어 인격을 하나씩 유지할지 강등할지 고르는 투표. 완료하면 시계 머리를 한 신황제 그림이 나오고, 이어서 인격별 유지·강등 비율과 판정을 막대로 본다. 위에 시계 머리 둠 그림이 있는 짙은 청록과 금색 화면의 카드 투표, 티어 투표, 인식 티어표.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#0A1110;--panel:#152321;--wine:#0D2B28;--ink:#F4E3AE;--dim:#B9BFA6;--line:#3B4F49;--red:#D8433D}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+h1,h2,p{margin:0}.w{max-width:1160px;margin:auto;padding-inline:16px}
+header{position:relative;background:var(--bg);display:grid}header img{grid-area:1/1;width:100%;height:clamp(330px,46vw,560px);object-fit:cover;object-position:49% 22%}header .w{grid-area:1/1;margin-block:0;align-self:end;width:100%;position:relative;padding-block:90px 20px}header::after{content:"";grid-area:1/1;align-self:end;height:65%;background:linear-gradient(#0A111000,#0A1110EE 72%,#0A1110)}header .w{z-index:1}h1{font-size:40px;line-height:1.05}header p{margin-top:8px;max-width:62ch}
+.trial{background:var(--ink);color:#0A1110;padding:9px 0;font-size:15px;font-weight:500}
+h2{font-size:21px;margin:26px 0 10px}.dim{color:var(--dim);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:12px}
+.card{background:var(--panel);border-radius:8px;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;border:2px solid transparent}
+.card.k{border-color:var(--ink)}.card.d{border-color:var(--red)}
+.art{display:block;aspect-ratio:352/184;background:url(cards.webp);background-size:700% 200%}.card.d .art{filter:grayscale(.8) brightness(.75)}
+.nm{padding:8px 10px 10px;line-height:1.3}.nm b{display:block;overflow-wrap:anywhere}.nm span{font-size:14px;color:var(--dim)}
+.two{display:grid;grid-template-columns:1fr 1fr}
+button,select{font:inherit;color:inherit;min-height:46px;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:8px 14px;cursor:pointer}
+.two button{border-radius:0;border-width:1px 0 0;background:#1D302D;font-weight:700}.two button+button{border-left-width:1px}
+.two [data-v=k][aria-pressed=true]{background:var(--ink);color:#0A1110}.two [data-v=d][aria-pressed=true]{background:var(--red);color:#fff}
+button.go{background:var(--ink);color:#0A1110;border-color:var(--ink);font-weight:700}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.bar{position:sticky;bottom:0;background:#060B0A;border-top:1px solid var(--line);margin-top:28px;padding:10px 0}.bar .w,.tools{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap}.bar #err{color:#FF8A7A}.bar p{flex:1 1 90px}.bar .w{flex-wrap:nowrap}.bar button{flex:none}
+.tools{margin:16px 0}.tools label{display:flex;gap:8px;align-items:center}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr) 92px;gap:4px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.row .art{border-radius:4px;grid-row:span 2}.row .t{line-height:1.3}.row .t span{color:var(--dim);font-size:14px}.row .r{grid-row:span 2;grid-column:3;grid-row-start:1;text-align:right;font-weight:700;line-height:1.3}.row .r small{display:block;font-weight:400;font-size:13px;color:var(--dim)}
+.row.down .r{color:#FF8A7A}
+.meter{display:flex;height:24px;border-radius:4px;overflow:hidden;font-size:13px;font-weight:700;line-height:24px}.meter i{font-style:normal;padding-inline:6px;overflow:hidden;white-space:nowrap}.meter .a{background:var(--ink);color:#0A1110}.meter .b{background:var(--red);color:#fff;text-align:right}
+#done{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 36px;align-items:center;padding-top:24px}#done img{display:block;width:100%;height:auto;max-height:68vh;object-fit:cover;object-position:50% 20%;border-radius:8px}#done h2{font-size:44px;line-height:1.05;margin:0 0 10px}h2:focus{outline:0}
+[hidden]{display:none!important}
+@media(max-width:640px){#done{grid-template-columns:minmax(0,1fr)}#done img{max-height:56vh}#done h2{font-size:36px}}
+@media(max-width:520px){.row{grid-template-columns:72px minmax(0,1fr) 76px;column-gap:10px}h1{font-size:34px}}
+</style></head><body>
+<header id="top"><img src="hero.webp" width="1000" height="626" alt="두건 안에 불타는 시계 머리를 한 둠이 두 팔을 벌리고 서 있는 그림"><div class="w"><h1>림틀월드</h1><p>지금 리세티어표의 0티어 인격입니다. 0티어에 남을지 1티어로 내릴지 골라 주세요. 잘 모르는 인격은 비워 두면 됩니다.</p></div></header>
+<p class="trial"><span class="w" id="note" style="display:block">한 사람당 한 번만 투표할 수 있고, 완료하면 바꿀 수 없습니다.</span></p>
+<main class="w">
+<section id="vote"><p class="dim" style="margin-top:16px">투표 기준: 3동기화, 단일 인격 성능, 거던 밖</p><h2>3성 인격</h2><div class="grid" id="g0"></div><h2>발푸르기스의 밤</h2><div class="grid" id="g1"></div></section>
+<section id="done" hidden><img src="emperor.webp" width="777" height="888" alt="왕좌에 앉은 흰옷의 신황제 둠, 머리는 불타는 시계"><div><h2 id="dh" tabindex="-1">투표 완료</h2><p id="ds"></p><div class="tools"><button class="go" id="see">결과 보기</button></div></div></section>
+<section id="res" hidden><h2 id="rh" tabindex="-1">0티어 투표 결과</h2><p class="dim"><span id="rn"></span> 막대의 밝은 쪽이 유지, 빨간 쪽이 강등입니다.</p>
+<div class="tools"><p id="sum"></p></div><div id="rows"></div></section>
+</main>
+<div class="bar"><div class="w"><p><span id="cnt" role="status"></span> <span id="err" role="alert"></span></p><button id="clr">전부 지우기</button><button class="go" id="go">완료하기</button></div></div>
+<script type="module">
+import {config as C,items as IT} from './config.js';
+const $=i=>document.getElementById(i),KEY='limtleworld-'+C.round,V='13.5.1';
+const closes=new Date(C.closes),closed=()=>Date.now()>=closes;
+let v={},view='vote',voted=false,busy=false,T=null,api;
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');IT.forEach((x,i)=>{if(o[i]==='k'||o[i]==='d')v[i]=o[i]})}catch{}
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nm=x=>esc(x.n).replace('::','::<wbr>');
+const art=i=>`background-position:${i%7/6*100}% ${(i/7|0)*100}%`;
+IT.forEach((x,i)=>$(x.w?'g1':'g0').insertAdjacentHTML('beforeend',`<article class="card" data-i="${i}"><span class="art" style="${art(i)}"></span><div class="nm"><b>${nm(x)}</b><span>${x.s}</span></div><div class="two" role="group" aria-label="${esc(x.n)} ${x.s}"><button data-v="k">유지</button><button data-v="d">강등</button></div></article>`));
+
+// Firebase: 첫 표를 낼 때만 익명 로그인을 한다.
+function connect(){
+  return api??=(async()=>{
+    const u=n=>`https://www.gstatic.com/firebasejs/${V}/firebase-${n}.js`;
+    const [A,U,F]=await Promise.all(['app','auth','firestore-lite'].map(n=>import(u(n))));
+    const app=A.initializeApp(C.firebase),auth=U.getAuth(app),db=F.getFirestore(app);
+    if(C.emulator){U.connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});F.connectFirestoreEmulator(db,'127.0.0.1',8080)}
+    await auth.authStateReady();
+    const tally=F.doc(db,'rounds',C.round),mine=()=>F.doc(tally,'votes',auth.currentUser.uid);
+    return{
+      async mine(){if(!auth.currentUser)return null;const s=await F.getDoc(mine());return s.exists()?s.data().c:null},
+      async send(c){
+        if(!auth.currentUser)await U.signInAnonymously(auth);
+        const b=F.writeBatch(db),n={n:F.increment(1)};
+        c.forEach(a=>n[a]=F.increment(1));
+        b.set(mine(),{c,at:F.serverTimestamp()});b.set(tally,n,{merge:true});await b.commit();
+      },
+      async tally(){const s=await F.getDoc(tally);return s.exists()?s.data():{}}
+    };
+  })().catch(e=>{api=null;throw e});
+}
+const code=()=>Object.entries(v).map(([i,a])=>a+i);
+const load=c=>{v={};c.forEach(a=>v[a.slice(1)]=a[0])};
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}};
+function paint(){
+  document.querySelectorAll('.card').forEach(c=>{const a=v[c.dataset.i];c.classList.toggle('k',a==='k');c.classList.toggle('d',a==='d');c.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===a);b.disabled=busy})});
+  const p=Object.values(v),n=p.length,on=view==='vote';
+  $('cnt').textContent=`${IT.length}개 중 ${n}개 선택`;
+  $('go').disabled=busy||!n||!C.firebase;$('go').textContent=busy?'보내는 중':'완료하기';$('clr').disabled=busy||!n;
+  $('vote').hidden=$('top').hidden=!on;document.querySelector('.bar').hidden=!on;
+  $('done').hidden=view!=='done';$('res').hidden=view!=='res';
+  $('ds').textContent=`0티어 ${IT.length}개 중 ${n}개를 골랐어요. 유지 ${p.filter(a=>a==='k').length}개, 강등 ${p.filter(a=>a==='d').length}개입니다.`;
+}
+const show=(x,f)=>{view=x;paint();scrollTo(0,0);if(f)$(f).focus({preventScroll:true})};
+async function results(){
+  show('res','rh');$('rn').textContent='결과를 불러오는 중입니다.';$('rows').textContent='';$('sum').textContent='';
+  try{T=await(await connect()).tally()}catch(e){console.error(e);$('rn').textContent='결과를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.';return}
+  const R=IT.map((x,i)=>{const k=T['k'+i]||0,d=T['d'+i]||0,n=k+d;return{x,i,n,p:n?d/n*100:0,down:n>0&&d*100>=C.cut*n}}).sort((a,b)=>b.p-a.p);
+  const m=R.filter(r=>r.down).length;
+  $('rn').textContent=`${T.n||0}명이 투표했습니다. 강등이 ${C.cut}% 이상이면 1티어로 내려갑니다. ${closed()?'투표가 끝난 최종 결과입니다.':'아직 투표 중이라 바뀔 수 있습니다.'}`;
+  $('sum').textContent=`강등 ${m}개, 유지 ${R.length-m}개`;
+  $('rows').innerHTML=R.map(({x,i,n,p,down})=>{const q=p.toFixed(1),a=(100-q).toFixed(1),me=v[i];return `<div class="row${down?' down':''}"><span class="art" style="${art(i)}"></span><div class="t"><b>${nm(x)}</b> <span>${x.s}</span></div><div class="meter">${n?`${+a?`<i class="a" style="width:${a}%">${a<15?'&nbsp;':a+'%'}</i>`:''}${+q?`<i class="b" style="width:${q}%">${q<15?'&nbsp;':q+'%'}</i>`:''}`:'아직 표가 없습니다'}</div><div class="r">${n?down?'1티어로':'유지':''}<small>${n}표</small>${voted?`<small>${me?'내 표 '+(me==='k'?'유지':'강등'):'안 고름'}</small>`:''}</div></div>`}).join('');
+}
+async function send(){
+  busy=true;$('err').textContent='';paint();
+  try{
+    const a=await connect(),old=await a.mine();
+    if(old)load(old);
+    else{const c=code();try{await a.send(c)}catch(e){const s=await a.mine().catch(()=>null);if(!s)throw e;load(s)}}
+    voted=true;busy=false;keep();show('done','dh');
+  }catch(e){
+    console.error(e);busy=false;
+    $('err').textContent=closed()?'투표가 끝났습니다.':e.code==='auth/too-many-requests'?'이 인터넷에서 참여가 몰렸습니다. 잠시 뒤 다시 눌러 주세요.':'표를 보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.';paint();
+  }
+}
+$('vote').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||busy)return;const i=b.closest('.card').dataset.i;if(v[i]===b.dataset.v)delete v[i];else v[i]=b.dataset.v;keep();paint()});
+$('clr').addEventListener('click',()=>{v={};keep();paint()});
+$('go').addEventListener('click',send);$('see').addEventListener('click',results);
+paint();
+if(!C.firebase)$('note').textContent='아직 투표를 열지 않았습니다.';
+else{
+  $('note').textContent+=` 마감은 ${closes.toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'})}입니다.`;
+  // 이미 투표한 브라우저는 결과로, 마감 뒤에는 모두 결과로
+  connect().then(a=>a.mine()).then(c=>{if(c&&!busy&&view==='vote'){load(c);voted=true;results()}else if(closed()&&view==='vote')results()}).catch(e=>{console.error(e);if(closed())results()});
+}
+</script></body></html>
