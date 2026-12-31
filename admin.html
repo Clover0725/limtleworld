@@ -35,8 +35,8 @@ summary{cursor:pointer}details p{font-size:14px}#msg{color:var(--y);font-weight:
 <div class="scroll"><table id="list"><thead><tr><th>시각</th><th class="n">앞 표와 간격</th><th>고른 내용</th><th>익명 번호</th></tr></thead><tbody id="rows"></tbody></table></div>
 </section></main>
 <script type="module">
-import {config as C,items as IT} from './config.js?v=3f06d83d';
-import {analyze,judge} from './admin.js?v=3f06d83d';
+import {config as C,items as IT} from './config.js?v=8bc04822';
+import {analyze,judge} from './admin.js?v=8bc04822';
 const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),V='13.5.1';
 const u=n=>`https://www.gstatic.com/firebasejs/${V}/firebase-${n}.js`;
 const nm=a=>esc(IT[a.slice(1)].n)+' '+IT[a.slice(1)].s,when=t=>new Date(t*1000).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
@@ -53,7 +53,7 @@ async function boot(){
   await auth.authStateReady();if(auth.currentUser)await load();else{see('start');$('msg').textContent=''}
 }
 async function setup(t){
-  raw||=await(await fetch('./firestore.rules?v=3f06d83d')).text();
+  raw||=await(await fetch('./firestore.rules?v=8bc04822')).text();
   let r=raw.replace("'ADMIN_ID'",`'${auth.currentUser.uid}'`);
   if(!$('undo').checked)r=r.replace(/^[ \t]*\/\/ \[임시: 표 취소 시작\][\s\S]*?\[임시: 표 취소 끝\]\n/gm,'');
   $('rules').value=r;$('copied').textContent='';see('setup');$('msg').textContent=t||'';

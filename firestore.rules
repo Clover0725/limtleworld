@@ -38,7 +38,7 @@ service cloud.firestore {
       // 표: 한 계정에 한 번, 고치거나 지울 수 없다.
       match /votes/{uid} {
         function okVote(c) {
-          return c is list && c.size() > 0 && c.size() <= 14 && c.toSet().hasOnly(['k0', 'd0', 'k1', 'd1', 'k2', 'd2', 'k3', 'd3', 'k4', 'd4', 'k5', 'd5', 'k6', 'd6', 'k7', 'd7', 'k8', 'd8', 'k9', 'd9', 'k10', 'd10', 'k11', 'd11', 'k12', 'd12', 'k13', 'd13'])
+          return c is list && c.size() == 14 && c.toSet().hasOnly(['k0', 'd0', 'k1', 'd1', 'k2', 'd2', 'k3', 'd3', 'k4', 'd4', 'k5', 'd5', 'k6', 'd6', 'k7', 'd7', 'k8', 'd8', 'k9', 'd9', 'k10', 'd10', 'k11', 'd11', 'k12', 'd12', 'k13', 'd13'])
             && !c.hasAll(['k0', 'd0'])
             && !c.hasAll(['k1', 'd1'])
             && !c.hasAll(['k2', 'd2'])
