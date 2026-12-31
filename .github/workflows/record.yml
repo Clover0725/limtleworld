@@ -1,0 +1,35 @@
+# 매시간 투표 집계를 읽어 record 브랜치의 history.jsonl에 한 줄씩 덧붙인다.
+# 사이트가 있는 main은 건드리지 않는다. 마감 뒤 마지막 기록을 남기고 스스로 꺼진다.
+name: 매시간 집계 기록
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: record
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TALLY: https://firestore.googleapis.com/v1/projects/limtleworld/databases/(default)/documents/rounds/t0-1
+      CLOSES: '1799334000' # 2027-01-08 00:00 한국 시각
+    steps:
+      - name: 집계 읽어 덧붙이기
+        run: |
+          set -euo pipefail
+          code=$(curl -sS --globoff --retry 3 -o tally.json -w '%{http_code}' "$TALLY")
+          if [ "$code" = 404 ]; then echo '{"fields":{}}' > tally.json; elif [ "$code" != 200 ]; then echo "집계를 못 읽음: $code"; exit 1; fi
+          now=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          git clone -q --depth 1 --branch record "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" out
+          jq -c --arg at "$now" '{at:$at,changed:.updateTime,n:0} + (.fields | with_entries(.value = (.value.integerValue | tonumber)))' tally.json >> out/history.jsonl
+          tail -n 1 out/history.jsonl
+          cd out
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qam "집계 기록 $now"
+          git push -q origin record
+      - name: 마감했으면 끄기
+        run: if [ "$(date +%s)" -ge "$CLOSES" ]; then gh workflow disable record.yml --repo "$GITHUB_REPOSITORY"; fi
