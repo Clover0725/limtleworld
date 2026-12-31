@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>림틀월드</title>
-<meta name="claude:search" content="림버스 컴퍼니 리세티어표의 0티어 인격을 하나씩 유지할지 강등할지 고르는 투표. 완료하면 신황제가 걸어와 왕좌에 털썩 앉고 시계 머리가 떨어지는 장난스러운 모션이 나오고, 계속 다시 앉히면 튀어나와 터지고, 이어서 인격별 유지·강등 비율과 판정을 막대로 본다. 위에 시계 머리 둠 그림이 있는 짙은 청록과 금색 화면의 카드 투표, 티어 투표, 인식 티어표.">
+<meta name="claude:search" content="림버스 컴퍼니 리세티어표의 0티어 인격을 하나씩 유지할지 강등할지 고르는 투표. 완료하면 신황제가 솟아올라 왕좌에 앉고 시계 머리가 떨어지는 모션이 나오고, 계속 다시 앉히면 숨은 장면이 나오고, 이어서 인격별 유지·강등 비율과 판정을 막대로 본다. 위에 시계 머리 둠 그림이 있는 짙은 청록과 금색 화면의 카드 투표, 티어 투표, 인식 티어표.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@900&display=swap">
 <style>
 :root{--k:#0B0909;--k2:#181313;--w:#EFE7DA;--dim:#A89E92;--y:#F4B80F;--red:#D9261C;--sl:18px}
 *{box-sizing:border-box;min-width:0;border-radius:0}
 body{margin:0;background:var(--k);color:var(--w);color-scheme:dark;font:16px/1.5 "IBM Plex Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
-h1,h2,p{margin:0}h1,h2,.nm b,.stamp,.pc,.fx,#boom b{font-family:"Noto Serif KR",Batang,serif;font-weight:900}
+h1,h2,p{margin:0}h1,h2,.nm b,.stamp,.pc,.fx{font-family:"Noto Serif KR",Batang,serif;font-weight:900}
 .w{max-width:1180px;margin:auto}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 button:disabled{cursor:default}:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 /* 맨 위: 그림을 비스듬히 자르고 단테 코트의 노란 두 줄을 댄다 */
@@ -44,36 +44,36 @@ h1{position:absolute;left:max(14px,calc(50vw - 590px));bottom:calc(5vw + 12px);f
 @media(max-width:700px){#done{grid-template-columns:minmax(0,1fr)}#stage{width:100%!important}}
 @media(prefers-reduced-motion:reduce){.stamp{animation:none!important}}
 #stage{position:relative;width:min(100%,calc(72vh*.875));aspect-ratio:777/888;overflow:hidden;justify-self:center}
-#stage img{position:absolute;inset:0;width:100%;height:100%}#stage .king{transform-origin:50% 100%}#stage .head{inset:auto;left:23.8%;top:9.6%;width:45.05%;height:auto;transform-origin:47.9% 70.5%}
+#stage img{position:absolute;inset:0;width:100%;height:100%}#stage .head{inset:auto;left:23.8%;top:9.6%;width:45.05%;height:auto}#stage.live .king,#stage.live .head{display:none}
+#stage canvas,.dark,.rift,.rift i{position:absolute;inset:0;width:100%;height:100%}.dark{background:#000;opacity:0}.rift{visibility:hidden}.rift i{background:#C3150F}.rift i+i{background:#040203}
 .fx{position:absolute;opacity:0;font-size:clamp(44px,11vw,84px);line-height:1;color:var(--red);-webkit-text-stroke:10px #fff;paint-order:stroke fill}.f1{left:7%;top:62%;rotate:-14deg}.f2{right:7%;top:12%;rotate:12deg;font-size:clamp(34px,8vw,60px)}
-.play{animation:shake .45s 2.02s linear}.play .king{animation:sit 3.2s both}.play .head{animation:drop 2.4s 2.7s both}.play .fx{animation:pop .7s 2s both}.play .f2{animation-delay:3.08s}
-@keyframes sit{0%{transform:translate(-115%,4%) rotate(-9deg)}6%{transform:translate(-94%,-3%) rotate(8deg)}12%{transform:translate(-74%,4%) rotate(-9deg)}18%{transform:translate(-55%,-3%) rotate(8deg)}24%{transform:translate(-36%,4%) rotate(-9deg)}30%{transform:translate(-17%,-3%) rotate(8deg)}36%{transform:translate(0,4%) rotate(0)}44%{transform:scale(1.12,.84)}53%{transform:translateY(-36%) scale(.88,1.14) rotate(5deg)}57%{transform:translateY(-36%) scale(.9,1.1) rotate(-4deg)}63%{transform:scale(1.3,.62)}69%{transform:scale(.88,1.16)}75%{transform:scale(1.1,.9)}81%{transform:scale(.97,1.04)}88%,100%{transform:none}}
-@keyframes drop{0%{transform:translateY(-160%) rotate(-40deg);animation-timing-function:ease-in}16%{transform:translateY(6%) rotate(12deg);animation-timing-function:ease-out}25%{transform:translateY(-34%) rotate(-20deg);animation-timing-function:ease-in}33%{transform:none;animation-timing-function:cubic-bezier(.2,.7,.2,1)}84%{transform:rotate(1100deg)}92%{transform:rotate(1072deg)}100%{transform:rotate(1080deg)}}
-@keyframes shake{0%,100%{transform:none}15%{transform:translate(-9px,11px)}30%{transform:translate(8px,-9px)}45%{transform:translate(-7px,7px)}60%{transform:translate(5px,-5px)}80%{transform:translate(-3px,2px)}}
-@keyframes pop{0%{opacity:0;scale:.2}15%,70%{opacity:1;scale:1.15}100%{opacity:0;scale:1.25}}
-/* 다시 앉히기 3번째: 화면 밖으로 튀어나와 터진다 */
-#stage.gone .king,#stage.gone .head{visibility:hidden}#stage.gone::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 62%,#000D 0 18%,#0009 38%,#0000 68%)}
-#boom{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9}#boom>*{position:absolute}
-#boom .bk{animation:out 1.5s both}#boom .bk img{position:absolute;inset:0;width:100%;height:100%}#boom .bk .head{inset:auto;left:23.8%;top:9.6%;width:45.05%;height:auto;transform-origin:47.9% 70.5%;animation:spin .25s linear infinite}
-#boom .sh{background-image:url(king.webp);background-size:400% 500%;opacity:0;animation:fly 1.7s 1.5s cubic-bezier(.1,.7,.4,1)}
-#boom .st{left:50%;top:45%;width:150vmax;aspect-ratio:1;margin:-75vmax 0 0 -75vmax;opacity:0;animation:star 1.7s 1.5s}#boom .s1{background:var(--red)}#boom .s2{background:#F6B62E;animation-delay:1.56s;--s:.72}#boom .s3{background:#FFF6CF;animation-delay:1.62s;--s:.44}
-#boom b{inset:45% 0 auto;translate:0 -50%;text-align:center;font-size:min(23vw,200px);line-height:1;color:var(--red);-webkit-text-stroke:16px #fff;paint-order:stroke fill;opacity:0;animation:pow 1.8s 1.55s}
-@keyframes out{0%{transform:none}14%{transform:scale(.82) rotate(-3deg)}22%{transform:scale(.82) rotate(4deg)}30%{transform:scale(.82) rotate(-5deg)}38%{transform:scale(.8) rotate(5deg)}60%{transform:scale(1.5) rotate(-8deg)}78%{transform:scale(1.9) rotate(7deg)}99%{transform:scale(2.7) rotate(-4deg);opacity:1}100%{transform:scale(2.8);opacity:0}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes fly{0%{opacity:1;transform:scale(1.5)}75%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.7)}}
-@keyframes star{0%{opacity:1;transform:scale(.05)}20%{opacity:1;transform:scale(var(--s,1)) rotate(8deg)}65%{opacity:1;transform:scale(calc(var(--s,1)*.94)) rotate(12deg)}100%{opacity:0;transform:scale(calc(var(--s,1)*1.1)) rotate(16deg)}}
-@keyframes pow{0%{opacity:0;scale:.1;rotate:-20deg}14%{opacity:1;scale:1.25;rotate:-7deg}22%,72%{opacity:1;scale:1;rotate:-7deg}100%{opacity:0;scale:1.3;rotate:-7deg}}
-@media(prefers-reduced-motion:reduce){.play,.play *{animation:none!important}#sit{display:none}}
+.say{position:absolute;left:0;right:0;bottom:5%;text-align:center;font:900 clamp(25px,6.4vw,42px)/1.2 "Noto Serif KR",Batang,serif;color:#fff;-webkit-text-stroke:7px #000;paint-order:stroke fill;opacity:0}
+#tip{color:var(--dim);margin-top:18px}#tip+.act{margin-top:6px}
+/* 첫 화면: 제목, 세로 대사, 설명 버튼 */
+.ttl{position:absolute;left:max(14px,calc(50vw - 590px));bottom:calc(5vw + 12px);display:flex;align-items:flex-end;gap:clamp(8px,2.4vw,34px)}.ttl h1{position:static}
+#quote{writing-mode:vertical-rl;margin:0 0 .5em;font:900 clamp(24px,4.6vw,50px)/1 "Noto Serif KR",Batang,serif;letter-spacing:.04em;color:#fff;-webkit-text-stroke:.24em #000;paint-order:stroke fill;white-space:pre}
+#quote i{font-style:normal;display:inline-block;animation:chr .34s cubic-bezier(.2,.9,.2,1) calc(.7s + var(--i)*.11s) both}@keyframes chr{0%{opacity:0;transform:translateY(-.9em) scale(2.4);filter:blur(9px)}60%{opacity:1;filter:blur(0)}75%{transform:translateY(.08em) scale(.94)}100%{transform:none}}
+header img{animation:loom 1.9s cubic-bezier(.3,0,.2,1) both;transform-origin:49% 33%}@keyframes loom{0%{transform:scale(1.16);filter:brightness(.35)}88%{transform:scale(1.02);filter:brightness(1)}93%{transform:scale(1.07);filter:brightness(1.35)}100%{transform:none;filter:none}}
+#what{position:absolute;left:0;top:18px;background:#000;color:var(--y);font-weight:700;font-size:17px;min-height:46px;padding:0 30px 2px 16px;clip-path:polygon(0 0,100% 0,calc(100% - 15px) 100%,0 100%)}
+dialog{width:min(100% - 24px,560px);max-height:88dvh;overflow:auto;padding:0 18px 20px;border:0;border-top:6px solid var(--y);background:var(--k2);color:var(--w)}dialog::backdrop{background:#000C}
+dialog h2{font-size:38px;letter-spacing:-.05em;margin:18px 0 8px}dialog dl{margin:16px 0;display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px 14px;align-items:center}dialog dt{justify-self:start;rotate:-6deg;font:900 23px/1.15 "Noto Serif KR",Batang,serif;border:3px solid;padding:0 .2em .08em;color:var(--w)}dialog dt.y{color:var(--y)}dialog dt.r{color:#FF4A3D}dialog dd{margin:0}
+dialog ul{margin:0 0 18px;padding-left:19px;color:var(--dim)}dialog .go{width:100%;clip-path:none;padding:0}
+@media(prefers-reduced-motion:reduce){header img,#quote i{animation:none}#sit,#tip{display:none}}
 </style></head><body>
-<header id="top"><img src="hero.webp" width="1000" height="626" alt="두건 안에 불타는 시계 머리를 한 둠이 두 팔을 벌리고 서 있는 그림"><h1>림틀월드</h1></header>
+<header id="top"><img src="hero.webp" width="1000" height="626" alt="두건 안에 불타는 시계 머리를 한 둠이 두 팔을 벌리고 서 있는 그림"><button id="what">림틀월드란?</button><div class="ttl"><h1>림틀월드</h1><p id="quote" aria-label="단테는 웃고 있다."></p></div></header>
+<dialog id="info" aria-labelledby="ih"><h2 id="ih">림틀월드란?</h2><p>오래된 리세티어표를 투표로 고치는 곳. 지금은 0티어 인격만 받는다.</p>
+<dl><dt class="y">유지</dt><dd>0티어에 그대로 둔다.</dd><dt class="r">강등</dt><dd>1티어로 내린다. 강등 표가 <span id="i1"></span>% 이상이면 실제로 내려간다.</dd><dt>보류</dt><dd>강등이 <span id="i2"></span>%를 채웠어도 그 인격이 받은 표가 <span id="i3"></span>표 미만이면 내리지 않고 둔다.</dd></dl>
+<ul><li>3동기화, 단일 인격 성능, 거던 밖 기준</li><li>모르는 인격은 안 골라도 된다</li><li>1인 1회, 완료하면 못 바꾼다</li><li>마감 뒤 결과를 리세티어표에 반영한다</li></ul>
+<button class="go" id="close">닫기</button></dialog>
 <main class="w">
 <section id="vote"><div class="info"><h2>0티어, 남길까 내릴까</h2><p>3동기화 / 단일 인격 성능 / 거던 밖</p><p id="note"></p></div><div class="list" id="g0"></div><h2 class="grp">발푸르기스의 밤</h2><div class="list" id="g1"></div></section>
-<section id="done" hidden><div id="stage" role="img" aria-label="신황제 둠이 걸어와 왕좌에 털썩 앉자 불타는 시계 머리가 떨어져 꽂히는 그림"><img src="throne.webp" alt=""><img class="king" src="king.webp" alt=""><img class="head" src="clock.webp" alt=""><b class="fx f1">쿵!</b><b class="fx f2">딸깍</b></div><div class="txt"><h2 id="dh" tabindex="-1">투표 완료</h2><p id="ds"></p><div class="act"><button class="go" id="see">결과 보기</button><button class="lnk" id="sit">다시 앉히기</button></div></div></section>
+<section id="done" hidden><div id="stage" role="img" aria-label="왕좌에 앉은 신황제 둠, 머리는 불타는 시계"><img src="throne.webp" alt=""><div class="dark"></div><div class="rift"><i></i><i></i></div><img class="king" src="king.webp" alt=""><img class="head" src="clock.webp" alt=""><canvas></canvas><b class="fx f1">쿵!</b><b class="fx f2">딸깍</b><p class="say"></p></div><div class="txt"><h2 id="dh" tabindex="-1">투표 완료</h2><p id="ds"></p><p id="tip">계속 눌러보면 뭐 나올 수도?</p><div class="act"><button class="go" id="see">결과 보기</button><button class="lnk" id="sit">다시 앉히기</button></div></div></section>
 <section id="res" hidden><div class="rt"><h2 id="rh" tabindex="-1">0티어 결과</h2><p id="sum"></p><p id="rn"></p><button class="lnk" id="king" hidden>신황제 다시 보기</button></div><div class="list" id="rows"></div></section>
 </main>
 <div class="bar"><div class="w"><div class="st"><span id="cnt" role="status"></span><div class="tick" id="tick" aria-hidden="true"></div><span id="err" role="alert"></span></div><button id="clr">초기화</button><button class="go" id="go">완료하기</button></div></div>
 <script type="module">
 import {config as C,items as IT} from './config.js';
+import {actor} from './motion.js';
 const $=i=>document.getElementById(i),KEY='limtleworld-'+C.round,V='13.5.1';
 const closes=new Date(C.closes),closed=()=>Date.now()>=closes;
 let v={},view='vote',voted=false,busy=false,T=null,api;
@@ -117,19 +117,13 @@ function paint(){
   $('done').hidden=view!=='done';$('res').hidden=view!=='res';
   $('ds').textContent=`유지 ${p.filter(a=>a==='k').length}, 강등 ${p.filter(a=>a==='d').length}`;
 }
-// 완료 화면 모션. 화면에서만 움직이고 Firebase에는 아무것도 쓰지 않는다.
-let sits=0,timer;
-const calm=()=>{clearTimeout(timer);$('boom')?.remove();$('sit').disabled=false};
-const sit=()=>{calm();sits=0;$('sit').textContent='다시 앉히기';const s=$('stage');s.classList.remove('play','gone');void s.offsetWidth;s.classList.add('play')};
-function boom(){
-  calm();const s=$('stage'),q=s.getBoundingClientRect(),k=`left:${q.left}px;top:${q.top}px;width:${q.width}px;height:${q.height}px`;
-  const star=`polygon(${[...Array(36)].map((_,i)=>{const a=i*Math.PI/18,d=i%2?31:50;return `${50+d*Math.cos(a)}% ${50+d*Math.sin(a)}%`}).join()})`;
-  const sh=[...Array(20)].map((_,i)=>{const c=i%4,w=i/4|0,d=70+Math.random()*50;return `<div class="sh" style="left:${q.left+q.width*c/4}px;top:${q.top+q.height*w/5}px;width:${q.width/4}px;height:${q.height/5}px;background-position:${c/3*100}% ${w/4*100}%;--x:${(c-1.5)*d*.6}vw;--y:${(w-2)*d*.6}vh;--r:${Math.random()*1440-720|0}deg"></div>`}).join('');
-  document.body.insertAdjacentHTML('beforeend',`<div id="boom" aria-hidden="true"><div class="bk" style="${k}"><img src="king.webp" alt=""><img class="head" src="clock.webp" alt=""></div>${[1,2,3].map(n=>`<div class="st s${n}" style="clip-path:${star}"></div>`).join('')}${sh}<b>파우웅!</b></div>`);
-  s.classList.remove('play');s.classList.add('gone');$('sit').disabled=true;
-  timer=setTimeout(()=>{calm();$('sit').textContent='신황제 되살리기'},3450);
-}
-const again=()=>{if($('stage').classList.contains('gone'))return sit();const n=sits+1;if(n>=3)return boom();sit();sits=n};
+// 완료 화면 모션(motion.js). Firebase에는 아무것도 쓰지 않는다.
+let sits=0,act=null,torn=false;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,ready=actor($('stage'),still).catch(e=>{console.error(e);return null}).then(a=>{act=a;if(!a)$('sit').hidden=$('tip').hidden=true;else if(view==='done')sit()});
+const calm=()=>{act?.stop();$('sit').disabled=false};
+const sit=()=>{sits=0;torn=false;$('sit').disabled=false;$('sit').textContent='다시 앉히기';if(act){$('tip').hidden=false;act.sit()}};
+const rip=async()=>{torn=true;$('sit').disabled=true;$('tip').hidden=true;await act.rip();$('sit').disabled=false;$('sit').textContent='신황제 되살리기'};
+const again=()=>{if(torn)return sit();const n=sits+1;if(n>=3)return rip();sit();sits=n};
 const show=(x,f)=>{view=x;paint();calm();if(x==='done')sit();$('king').hidden=!voted;scrollTo(0,0);if(f)$(f).focus({preventScroll:true})};
 async function results(){
   show('res','rh');$('rn').textContent='결과를 불러오는 중입니다.';$('rows').textContent='';$('sum').textContent='';
@@ -156,6 +150,9 @@ async function send(){
 $('vote').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||busy)return;const i=b.closest('.card').dataset.i;if(v[i]===b.dataset.v)delete v[i];else v[i]=b.dataset.v;keep();paint()});
 $('clr').addEventListener('click',()=>{v={};keep();paint()});
 $('go').addEventListener('click',send);$('see').addEventListener('click',results);$('sit').addEventListener('click',again);$('king').addEventListener('click',()=>show('done','dh'));
+$('quote').innerHTML=[...'단테는 웃고 있다.'].map((c,i)=>`<i aria-hidden="true" style="--i:${i}">${c===' '?'&nbsp;':c}</i>`).join('');
+$('i1').textContent=$('i2').textContent=C.cut;$('i3').textContent=C.min;
+$('what').addEventListener('click',()=>$('info').showModal());$('close').addEventListener('click',()=>$('info').close());$('info').addEventListener('click',e=>{if(e.target===$('info'))$('info').close()});
 paint();
 if(!C.firebase)$('note').textContent='아직 투표를 열지 않았습니다.';
 else{
