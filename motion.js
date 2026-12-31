@@ -175,8 +175,8 @@ export async function actor(el,still){
   }
 
   // 안에서 밀려 부풀다가 가운데가 찢어지고, 어두워진다
-  const RIP=1.2,RUN=RIP+.55,SNAP=RUN+2.2,POKE=[[.12,.34,.5],[.42,.64,.58],[.68,.44,.7]]; // 콩, 콩, 콩 하고 안에서 두드린다
-  const night=t=>ss(RIP,RIP+.55,t)*(t<SNAP?1:0);
+  const RIP=1.2,RUN=RIP+.55,STOP=RUN+1.6,PULL=STOP+1.2,TUG=[.3,.62,.92],HIT=PULL+1.1,DOWN=HIT+.4,FACE=DOWN+.6,POKE=[[.12,.34,.5],[.42,.64,.58],[.68,.44,.7]]; // 콩, 콩, 콩 하고 안에서 두드린다
+  const night=t=>ss(RIP,RIP+.55,t)*(t<HIT?1:0);
   function drawRip(t){
     const a=t-RIP,push=ss(.86,RIP,t)*(1.5+.3*sin(t*48)),base=pose({t,fat:.7*push,P:.3*push}),knock=POKE.map(([T,x,y])=>[x*W,y*H,t<T?0:Math.exp(-7*(t-T))*sin(Math.min(1,(t-T)/.05)*PI/2)]),open=out(a/.35),peel=inn((a-.2)/.75),lit=1-ss(.1,.75,a);
     if(a>1.05)return;
@@ -191,53 +191,38 @@ export async function actor(el,still){
     const f=Math.max(0,a-.08),n=neck(half(0));draw(clock,(u,v)=>{const g=clockAt(n,t,a>0?-1500*f+4200*f*f:-55*knock.reduce((s,q)=>s+q[2],0),push*.12*sin(t*60)+f*22+knock.reduce((s,q)=>s+q[2]*(q[0]<PX?-.5:.5),0),1,1)(u,v);return[g[0]+f*260,g[1],1,Math.max(.12,lit)]});
   }
 
-  // 마히스: 찢어진 틈에서 전력질주로 튀어나와 얼굴까지 들어온 다음, 컷이 바뀌면 왕좌 앞에서 하늘로 뛰었다가 엉덩이로 떨어진다.
-  // 그림의 팔, 다리, 코트, 뒤쪽 촉수를 따로 휘어 새 자세를 만든다
-  const MW=407,MH=800,HIP=395,KNEE=585,DOWN=SNAP+1.12,FACE=DOWN+.8;
+  // 마히스: 어둠 속에서 눈만 보이다가 걸어 나와 멈춘다. 등의 촉수가 왕좌를 배경째 끌어오고,
+  // 왕좌에 무릎 뒤를 받혀 그대로 앉는다. 달리거나 뛰지 않고 컷도 없다.
+  const MW=407,MH=800,HIP=395;
   const tail=(x,y)=>ss(185,400,x+Math.max(0,150-y)*.55)*ss(400,330,y);
-  const runner=t=>(u,v)=>{
-    const x0=u*MW,y0=v*MH,f=t/STRIDE*2*PI,s=sin(f),b=Math.abs(cos(f)),far=tail(x0,y0),up=ss(470,150,y0);let x=x0-160,y=y0,lit=1;
-    // 다리: 한쪽은 뒤로 접혀 올라가고 다른 쪽은 앞으로 뻗는다
-    const L=ss(185,140,x0),low=ss(430,770,y0);
-    for(const [w,cx,k] of [[L,-62,s],[1-L,58,-s]]){const m=w*low,a=Math.max(0,k),q=Math.max(0,-k);y+=m*(-250*a+34*q);x+=m*((cx*.35-x*.2)*a+(x-cx)*.32*q-(x-cx)*.3*a);lit-=m*.55*a}
-    // 팔: 다리와 반대로 흔든다. 앞으로 나온 주먹은 커지고 올라온다
-    for(const [w,k,d,ex,ey] of [[ss(172,205,x0)*ss(268,250,x0),s,1,65,310],[ss(88,48,x0),-s,-1,-112,300]]){
-      const m=w*ss(165,300,y0)*ss(470,425,y0),e=w*ss(290,400,y0)*ss(480,430,y0),a=Math.max(0,k),q=Math.max(0,-k);
-      x+=m*d*(-26*a+64*q)+e*(-d*62*a+d*34*q+(x-ex)*.45*a);y+=e*(-175*a-60*q)+m*-24*a;lit+=m*(.16*a-.22*q);
-    }
-    const hem=ss(470,690,y0);x+=x*hem*(.2+.16*b)+hem*17*sin(y0*.02+x0*.03-t*17);y-=hem*(26*b+14*sin(x0*.045-t*15));
-    x+=far*(34+46*sin(x0*.022+y0*.012-t*13));y+=far*(-30+40*sin(x0*.026-t*12+1));
-    const hair=ss(165,60,y0)*ss(190,150,x0);x+=hair*7*sin(y0*.06-t*19);
-    x+=up*(20*s+.13*x*s);y-=34*b;                      // 어깨 비틀기와 통통 튀기
-    const r=.1*sin(f+.6),dy=y-HIP;return[x*cos(r)-dy*sin(r),x*sin(r)+dy*cos(r),1,lit];
-  };
-  const shot=t=>{ // 높은 데서 내려다보다가 얼굴 앞까지 내려온다
-    const k=cl(t/(SNAP-RUN)),p=ss(.12,.8,k),high=1-ss(0,.6,k),g=runner(t),Z=mix(.62,1,ss(0,.15,k))*mix(.92,4.1,p**1.7),tilt=mix(-.34,.06,ss(0,.7,k));
-    const view=(u,v)=>{const q=g(u,v),far=(q[1]+390)/800,s=1+high*(.34-.62*far);return[(q[0]*cos(tilt)-q[1]*sin(tilt))*s,(q[0]*sin(tilt)+q[1]*cos(tilt)*(1-.22*high))*s,q[2],q[3]]};
-    const face=view(118/MW,118/MH),F=[mix(0,face[0],ss(.1,.55,k)),mix(0,face[1]+28*(1-p),ss(.1,.65,k)),t];
-    const b=boing(t-1.76,22,5);return(u,v)=>{const g=cam(view(u,v),F,Z,3+5*(1-p));return[W*.5+(g[0]-W*.5)*(1-.16*b),H*.47+(g[1]-H*.47)*(1+.16*b),g[2],g[3]]};
-  };
-  function drawRun(t){const l=ss(0,.35,t);for(const [d,a] of [[.05,.2],[.025,.35],[0,1]]){const f=shot(Math.max(0,t-d));draw(mahis,(u,v)=>{const g=f(u,v);g[2]=a*ss(0,.1,t);g[3]*=l*1.75;return g})}}
+  const glowT=doodle(g=>{const c=g.createRadialGradient(64,64,4,64,64,62);c.addColorStop(0,'#fff');c.addColorStop(.35,'#ff5a45');c.addColorStop(1,'rgba(210,58,28,0)');g.fillStyle=c;g.fillRect(0,0,128,128)});
   // 주저앉기: 윗몸과 코트는 그물 한 장, 허벅지와 정강이는 그림에서 떼어 관절에 맞춰 따로 그린다
-  const K=1.1,FL=874,CX0=W*.47+6;
+  const K=1.1,FL=874,CX0=W*.47+6,EYES=[[313,110,.12],[336,109,-.12]];
   const shin=[[582,73,133],[675,82,127],[724,82,127],[742,60,127],[772,32,128]],row=y=>{let i=0;while(i<3&&y>shin[i+1][0])i++;const [a,b]=[shin[i],shin[i+1]],k=cl((y-a[0])/(b[0]-a[0]));return[mix(a[1],b[1],k),mix(a[2],b[2],k)]};
-  const flight=(a,m)=>{const k=cl((m-.52)/.15),d=cl(1+a/.13);if(a>=0||k<=0)return null;const y=a<-.13?-1500*k*k:-1400*(1-d*d),s=a<-.13?1+.6*k:1.3;return g=>[CX0+(g[0]-CX0)/Math.sqrt(s),FL+(g[1]-FL)*s+y,...g.slice(2)]};
-  const punch=t=>{const b=t-FACE;if(b<0||b>2.4)return null;const k=out(b/.09)*(1-ss(2.1,2.35,b)),z=1+k*(1.9+.35*boing(b-.05,26,7)),r=-.1*k*ss(.75,.85,b),fx=326,fy=352;return g=>{const x=(g[0]-fx)*z,y=(g[1]-fy)*z;return[mix(fx,W*.5,k)+x*cos(r)-y*sin(r),mix(fy,H*.42,k)+x*sin(r)+y*cos(r),...g.slice(2)]}}; // 얼굴로 확 당기기
+  const slide=t=>{let h=1;TUG.forEach((T,i)=>{h-=[.36,.34,.3][i]*out((t-PULL-T)/.18)});return Math.max(0,h)}; // 왕좌가 오른쪽 밖(1)에서 제자리(0)로
+  const push=t=>{const b=t-FACE;if(b<0||b>2.9)return null;const k=ss(0,.8,b)*(1-ss(2.4,2.9,b)),z=1+1.5*k,fx=326,fy=352;return g=>[mix(fx,W*.5,k)+(g[0]-fx)*z,mix(fy,H*.42,k)+(g[1]-fy)*z,...g.slice(2)]}; // 얼굴로 천천히 다가가기
   function drawMahis(t){
-    const a=t-DOWN,m=t-SNAP;warp=punch(t);room(a);
-    if(!warp)warp=flight(a,m);drawSeat(t);if(a<0)warp=null;
-    burst(puffT,CX0,FL-20,m-.53,9,330,170,.3);burst(puffT,CX0,SEAT+120,a,11,440,200,.35);burst(starT,CX0,SEAT-40,a,9,450,115,.8);warp=null;
+    const r=t-RUN,h=slide(t),w=cl((r-.55)/1.05),z=mix(.62,1,w),lit=ss(.6,1.5,r),a=t-DOWN;
+    if(h<1){
+      warp=push(t);const bump=t>=HIT-.02?7*Math.exp(-9*(t-HIT+.02))*sin((t-HIT+.02)*50):0;
+      draw(hall,(u,v)=>{const q=boing(a,19,7)*.35;return[W*(.5+(u-.5)*1.02+h)-bump,H*(1.02-(1-v)*(1.04+.09*q)),1,mix(.35,1,ss(1,0,h))]},0,8,8);
+      TUG.forEach(T=>burst(puffT,W*(slide(PULL+T+.09)+.14),FL,t-PULL-T,5,150,110,.3,.45));
+    }
+    if(!warp)warp=g=>[CX0+(g[0]-CX0)*z,400+(g[1]-400)*z,g[2]??1,(g[3]??1)*lit*mix(1,1.75,slide(t)),g[4],g[5]];
+    drawSeat(t,w<1?r:0);
+    const glow=ss(0,.12,r)*(1-ss(1.1,1.5,r))*(Math.abs(r-.36)<.05?0:1); // 어둠 속의 눈. 한 번 깜빡인다
+    if(glow>0){const at=(x,y)=>[CX0+(x-CX0)*z,400+(y-400)*z];warp=null;for(const [ex,ey,k] of EYES){const [x,y]=at(ex,ey);draw(glowT,(u,v)=>{const p=(u-.5)*42*z,q=(v-.5)*14*z;return[x+p,y+q+p*k,glow,1]},0,1,1)}}
+    warp=push(t);burst(puffT,CX0,SEAT+130,a,8,330,140,.3);warp=null;
   }
-  function drawSeat(t){
-    const a=t-DOWN,m=t-SNAP,duck=ss(.32,.5,m)*(1-ss(.52,.56,m)),fly=cl((m-.52)/.15);
-    if(fly>=1&&a<-.13)return; // 빈 왕좌만 보이는 한 박자
-    const S=a>-.14?(a<0?.1:-.42*sin(a*13)*Math.exp(-4.6*a)):1-.5*duck,p=1-S,q=cl(p),B=a<-.14?duck*.8:bow(a),C=crush(a)*1.3,P=a<-.14?-.1*duck:a<0?1:puff(a),kick=a<0?0:1.5*sin(cl(a/.4)*PI),back=ss(.45,.8,a),live=Math.exp(-2.4*Math.max(0,a)),gust=.35+1.5*live*(a>-.4?1:.4);
-    const hip=mix(FL-405*K,SEAT+16,p),tall=Math.max(.36,(1-.06*q-.26*B-.1*C+.03*back+.006*sin(t*1.9))*(1+.5*boing(a,15,4.6))),long=mix(305*K,132,q),fade=1-ss(.12,.3,q);
+  function drawSeat(t,step=0){
+    const a=t-DOWN,fall=cl((t-HIT)/(DOWN-HIT)),S=a<0?1-fall**2.2:-.2*sin(a*12)*Math.exp(-5*a),p=1-S,q=cl(p),B=.75*sin(PI*cl((t-HIT)/.75)),C=.6*crush(a),P=a<0?.5*ss(.3,1,fall):.6*puff(a),kick=a<0?0:.45*sin(cl(a/.3)*PI);
+    const reach=ss(0,.18,t-PULL)*ss(0,.12,slide(t)),tense=reach*(1+.02*sin(t*60)),sw=step?sin((step-.55)*PI/.525):0,hop=step>.55?Math.abs(sw):0,back=ss(.45,.8,a),live=Math.exp(-2.4*Math.max(0,a)),gust=.35+1.5*live*(a>-.4?1:.4);
+    const hip=mix(FL-405*K,SEAT+16,p),tall=Math.max(.36,(1-.06*q-.26*B-.1*C+.03*back+.006*sin(t*1.9))*(1+.2*boing(a,15,5.5))),long=mix(305*K,132,q),fade=1-ss(.12,.3,q);
     const body=(x,y)=>{ // 윗몸
       const up=cl((HIP-y)/330),far=tail(x,y),hair=ss(150,60,y)*ss(190,150,x),nod=ss(190,120,y)*ss(215,170,x);
       let X=(x-165)*K*(1+.22*B*up+.16*C*(1-up)+.012*sin(t*1.9)*Math.exp(-(((y-220)/90)**2))),Y=hip-(HIP-y)*K*tall;
       Y+=C*13*sin(y*.075+x*.02)*(1-up)+nod*(16*B+9*ss(.95,1.25,a)*(1-ss(1.6,2,a)));X+=up*up*(20*sin(a*10)*live*(a>0?1:0)-9*back);
-      X+=far*(26*gust*sin(x*.022+y*.012-t*3.4)+34*P)+hair*(2.5+9*live)*sin(y*.05-t*5);Y+=far*(20*gust*sin(x*.026-t*3.9+1)-95*P)-hair*16*P;
+      X+=far*(26*gust*sin(x*.022+y*.012-t*3.4)+34*P)+hair*(2.5+9*live)*sin(y*.05-t*5);const grab=tense*ss(250,400,x+ss(195,135,y)*55)*ss(400,330,y);X+=grab*(120+430*slide(t))+up*(5*sw-10*reach);Y+=grab*(150-y)*.35-hop*7;Y+=far*(20*gust*sin(x*.026-t*3.9+1)-95*P)-hair*16*P;
       return[X,Y];
     };
     draw(mahis,(u,v)=>{ // 허리 아래 코트는 앉는 자리에 구겨져 퍼진다
@@ -245,7 +230,7 @@ export async function actor(el,still){
       if(y>HIP){
         const d=cl((y-HIP)/305),arm=ss(198,212,x)*ss(268,256,x)*ss(450,425,y),w=1+.34*q*ss(0,.5,d);
         const cy=hip+d*long+Math.max(0,y-700)*K*(1-q)+q*d*(9*sin(x*.11)+6*sin(x*.05+2))-d*P*115*(.35+.65*Math.abs(x-165)/150);
-        X=X*w+d*(x-165)*.55*Math.max(0,P)+d*10*gust*sin(x*.05-t*6);Y=mix(cy,hip+(y-HIP)*K*tall,arm);if(y>700)o=fade;l=1-.45*q*ss(0,.3,d)*ss(120,60,Math.abs(x-165));
+        X=X*w+d*(x-165)*.55*Math.max(0,P)+d*10*gust*sin(x*.05-t*6);Y=mix(cy,hip+(y-HIP)*K*tall,arm);if(y>700)o=fade;if(step>.55){const L=ss(185,140,x),low=ss(430,760,y),m=L*Math.max(0,sw)+(1-L)*Math.max(0,-sw);Y-=low*m*58;X*=1-.08*low*m;l*=1-.3*low*m}l=1-.45*q*ss(0,.3,d)*ss(120,60,Math.abs(x-165));
       }
       return[CX0+X,Y,o,l];
     });
@@ -269,7 +254,7 @@ export async function actor(el,still){
   }
   const edge=[...Array(15)].map((_,i)=>[noise(i,1,9),noise(i,2,9)]);
   function tear(t){
-    const a=t-RIP,o=ss(.35,.8,a)*(1+5*inn((t-RUN-.15)/.6))*(1+.06*sin(t*17))*(t<RUN+.75?1:0);rift.style.visibility=o>.01?'visible':'hidden';if(o<=.01)return;
+    const a=t-RIP,o=ss(.35,.8,a)*(1+5*inn((t-RUN-.6)/.6))*(1+.06*sin(t*17))*(t<RUN+1.2?1:0);rift.style.visibility=o>.01?'visible':'hidden';if(o<=.01)return;
     const pt=(g,sgn)=>edge.map((e,i)=>{const k=i/14,w=sin(k*PI)**.6*o*g*(17+15*e[sgn>0?0:1]),y=4+92*k;return`${47+(k-.5)*-8+sgn*w+(i%2?2:-2)*o}% ${50+(y-50)*Math.max(.4,o)}%`});
     const poly=g=>`polygon(${[...pt(g,-1),...pt(g,1).reverse()].join()})`;rift.children[0].style.clipPath=poly(1.12);rift.children[1].style.clipPath=poly(1);
   }
@@ -290,14 +275,14 @@ export async function actor(el,still){
 if(kind===2){const end=crossing();[...TICK,end+.95].forEach((T,i)=>fx(i%2?bang:tick,'째깍',t-T,i%2?6:64,12,i%2?-14:12,.9,.3));fx(tick,'두두두두',t-GO+.2,50,48,6,.95,.5);fx(bang,'띠용!!',t-POP,5,10,-14,1.2,.7);fx(bang,'쏙!',t-end-.18,64,16,10,1,.4)}
       if(kind<2){fx(bang,'쿵!',a,7,60,-14,1.2,.4);fx(tick,'뽀용',a-.25,62,30,12,1,.5)}
     }else{
-      const r=t-RUN;if(t<RIP)room(9);
-      tear(t);dark.style.opacity=.97*night(t);dark.style.background=rift.lastElementChild.style.background=r>0&&t<SNAP?`radial-gradient(circle at 50% 45%,rgb(${110*ss(0,.4,r)|0},${14*ss(0,.4,r)|0},${10*ss(0,.4,r)|0}),#050304 72%)`:'';drawRip(t);speed(t,r>.2&&r<1.76?.8*ss(.2,.5,r):0,'#C3150F');
+      const r=t-RUN,a=t-DOWN,glow=95*ss(.6,1.6,r);if(t<RIP)room(9);
+      tear(t);dark.style.opacity=(r>0?1:.97)*night(t);dark.style.background=rift.lastElementChild.style.background=r>0?`radial-gradient(circle at 50% 45%,rgb(${8+glow|0},${4+glow*.12|0},${4+glow*.1|0}),#050304 72%)`:'';drawRip(t);
       burst(puffT,PX,H*.5,t-RIP,14,560,230,1,.7);burst(starT,PX,H*.45,t-RIP,12,620,130,1,.8);
-      if(r>0&&t<SNAP)drawRun(r);if(t>=SNAP)drawMahis(t);
+      if(r>0)drawMahis(t);
       POKE.forEach(([T,x,y],i)=>fx(i%2?tick:bang,'콩!',t-T,x*100+(x<.47?-26:12),y*100-14,x<.47?-12:12,.85,.28));
-      fx(bang,'파우웅!',t-RIP,12,34,-10,1.45,.7);fx(tick,'끼익!',r-1.5,62,14,12,1,.5);fx(bang,'슝!',t-SNAP-.53,58,46,12);fx(bang,'쿵!',t-DOWN,7,60,-14,1.3,.45);fx(tick,'뽀용',t-DOWN-.25,64,24,12,1,.5);
-      shake(t<RIP?-1:t<RUN?t-RIP:t<SNAP?r-1.76:t-DOWN,1.5);
-      if(t<SNAP)say('…가 아니었나 보군.',r,1.15,SNAP-RUN+.1);else say('여기서는?',t,FACE+.15,FACE+2.3);if(t>FACE+.6&&done){done();done=null}
+      fx(bang,'파우웅!',t-RIP,12,34,-10,1.45,.7);TUG.forEach((T,i)=>fx(i%2?tick:bang,'드륵',t-PULL-T,[66,60,54][i],[70,76,70][i],[-6,6,-6][i],i%2?1:.75,.28));fx(bang,'털썩',a,6,62,-10,.95,.5);
+      shake(t<RUN?t-RIP:a,t<RUN?1.5:.7);
+      if(t<PULL)say('…가 아니었나 보군.',t,STOP+.1,PULL+.05);else say('여기서는?',t,FACE+.35,FACE+2.6);if(t>FACE+.9&&done){done();done=null}
     }
   }
   const go=m=>{cancelAnimationFrame(raf);quiet();mode=m;fit();t0=performance.now();raf=requestAnimationFrame(frame)};
