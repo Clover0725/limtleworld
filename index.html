@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>림틀월드</title>
-<meta name="claude:search" content="림버스 컴퍼니 리세티어표의 0티어 인격을 하나씩 유지할지 강등할지 고르는 투표. 완료하면 신황제가 걸어와 왕좌에 털썩 앉고 시계 머리가 떨어지는 장난스러운 모션이 나오고, 이어서 인격별 유지·강등 비율과 판정을 막대로 본다. 위에 시계 머리 둠 그림이 있는 짙은 청록과 금색 화면의 카드 투표, 티어 투표, 인식 티어표.">
+<meta name="claude:search" content="림버스 컴퍼니 리세티어표의 0티어 인격을 하나씩 유지할지 강등할지 고르는 투표. 완료하면 신황제가 걸어와 왕좌에 털썩 앉고 시계 머리가 떨어지는 장난스러운 모션이 나오고, 계속 다시 앉히면 튀어나와 터지고, 이어서 인격별 유지·강등 비율과 판정을 막대로 본다. 위에 시계 머리 둠 그림이 있는 짙은 청록과 금색 화면의 카드 투표, 티어 투표, 인식 티어표.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
 :root{--bg:#0A1110;--panel:#152321;--wine:#0D2B28;--ink:#F4E3AE;--dim:#B9BFA6;--line:#3B4F49;--red:#D8433D}
@@ -36,6 +36,18 @@ button.go{background:var(--ink);color:#0A1110;border-color:var(--ink);font-weigh
 @keyframes drop{0%{transform:translateY(-160%) rotate(-40deg);animation-timing-function:ease-in}16%{transform:translateY(6%) rotate(12deg);animation-timing-function:ease-out}25%{transform:translateY(-34%) rotate(-20deg);animation-timing-function:ease-in}33%{transform:none;animation-timing-function:cubic-bezier(.2,.7,.2,1)}84%{transform:rotate(1100deg)}92%{transform:rotate(1072deg)}100%{transform:rotate(1080deg)}}
 @keyframes shake{0%,100%{transform:none}15%{transform:translate(-9px,11px)}30%{transform:translate(8px,-9px)}45%{transform:translate(-7px,7px)}60%{transform:translate(5px,-5px)}80%{transform:translate(-3px,2px)}}
 @keyframes pop{0%{opacity:0;scale:.2}15%,70%{opacity:1;scale:1.15}100%{opacity:0;scale:1.25}}
+/* 다시 앉히기 3번째: 화면 밖으로 튀어나와 터진다 */
+#stage.gone .king,#stage.gone .head{visibility:hidden}#stage.gone::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 62%,#000D 0 18%,#0009 38%,#0000 68%)}
+#boom{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9}#boom>*{position:absolute}
+#boom .bk{animation:out 1.5s both}#boom .bk img{position:absolute;inset:0;width:100%;height:100%}#boom .bk .head{inset:auto;left:23.8%;top:9.6%;width:45.05%;height:auto;transform-origin:47.9% 70.5%;animation:spin .25s linear infinite}
+#boom .sh{background-image:url(king.webp);background-size:400% 500%;opacity:0;animation:fly 1.7s 1.5s cubic-bezier(.1,.7,.4,1)}
+#boom .st{left:50%;top:45%;width:150vmax;aspect-ratio:1;margin:-75vmax 0 0 -75vmax;opacity:0;animation:star 1.7s 1.5s}#boom .s1{background:var(--red)}#boom .s2{background:#F6B62E;animation-delay:1.56s;--s:.72}#boom .s3{background:#FFF6CF;animation-delay:1.62s;--s:.44}
+#boom b{inset:45% 0 auto;translate:0 -50%;text-align:center;font-size:min(23vw,200px);line-height:1;color:var(--red);-webkit-text-stroke:16px #fff;paint-order:stroke fill;opacity:0;animation:pow 1.8s 1.55s}
+@keyframes out{0%{transform:none}14%{transform:scale(.82) rotate(-3deg)}22%{transform:scale(.82) rotate(4deg)}30%{transform:scale(.82) rotate(-5deg)}38%{transform:scale(.8) rotate(5deg)}60%{transform:scale(1.5) rotate(-8deg)}78%{transform:scale(1.9) rotate(7deg)}99%{transform:scale(2.7) rotate(-4deg);opacity:1}100%{transform:scale(2.8);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fly{0%{opacity:1;transform:scale(1.5)}75%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.7)}}
+@keyframes star{0%{opacity:1;transform:scale(.05)}20%{opacity:1;transform:scale(var(--s,1)) rotate(8deg)}65%{opacity:1;transform:scale(calc(var(--s,1)*.94)) rotate(12deg)}100%{opacity:0;transform:scale(calc(var(--s,1)*1.1)) rotate(16deg)}}
+@keyframes pow{0%{opacity:0;scale:.1;rotate:-20deg}14%{opacity:1;scale:1.25;rotate:-7deg}22%,72%{opacity:1;scale:1;rotate:-7deg}100%{opacity:0;scale:1.3;rotate:-7deg}}
 @media(prefers-reduced-motion:reduce){.play,.play *{animation:none!important}#sit{display:none}}
 #done h2{font-size:44px;line-height:1.05;margin:0 0 10px}h2:focus{outline:0}
 [hidden]{display:none!important}
@@ -94,8 +106,20 @@ function paint(){
   $('done').hidden=view!=='done';$('res').hidden=view!=='res';
   $('ds').textContent=`0티어 ${IT.length}개 중 ${n}개를 골랐어요. 유지 ${p.filter(a=>a==='k').length}개, 강등 ${p.filter(a=>a==='d').length}개입니다.`;
 }
-const sit=()=>{const s=$('stage');s.classList.remove('play');void s.offsetWidth;s.classList.add('play')};
-const show=(x,f)=>{view=x;paint();if(x==='done')sit();$('king').hidden=!voted;scrollTo(0,0);if(f)$(f).focus({preventScroll:true})};
+// 완료 화면 모션. 화면에서만 움직이고 Firebase에는 아무것도 쓰지 않는다.
+let sits=0,timer;
+const calm=()=>{clearTimeout(timer);$('boom')?.remove();$('sit').disabled=false};
+const sit=()=>{calm();sits=0;$('sit').textContent='다시 앉히기';const s=$('stage');s.classList.remove('play','gone');void s.offsetWidth;s.classList.add('play')};
+function boom(){
+  calm();const s=$('stage'),q=s.getBoundingClientRect(),k=`left:${q.left}px;top:${q.top}px;width:${q.width}px;height:${q.height}px`;
+  const star=`polygon(${[...Array(36)].map((_,i)=>{const a=i*Math.PI/18,d=i%2?31:50;return `${50+d*Math.cos(a)}% ${50+d*Math.sin(a)}%`}).join()})`;
+  const sh=[...Array(20)].map((_,i)=>{const c=i%4,w=i/4|0,d=70+Math.random()*50;return `<div class="sh" style="left:${q.left+q.width*c/4}px;top:${q.top+q.height*w/5}px;width:${q.width/4}px;height:${q.height/5}px;background-position:${c/3*100}% ${w/4*100}%;--x:${(c-1.5)*d*.6}vw;--y:${(w-2)*d*.6}vh;--r:${Math.random()*1440-720|0}deg"></div>`}).join('');
+  document.body.insertAdjacentHTML('beforeend',`<div id="boom" aria-hidden="true"><div class="bk" style="${k}"><img src="king.webp" alt=""><img class="head" src="clock.webp" alt=""></div>${[1,2,3].map(n=>`<div class="st s${n}" style="clip-path:${star}"></div>`).join('')}${sh}<b>파우웅!</b></div>`);
+  s.classList.remove('play');s.classList.add('gone');$('sit').disabled=true;
+  timer=setTimeout(()=>{calm();$('sit').textContent='신황제 되살리기'},3450);
+}
+const again=()=>{if($('stage').classList.contains('gone'))return sit();const n=sits+1;if(n>=3)return boom();sit();sits=n};
+const show=(x,f)=>{view=x;paint();calm();if(x==='done')sit();$('king').hidden=!voted;scrollTo(0,0);if(f)$(f).focus({preventScroll:true})};
 async function results(){
   show('res','rh');$('rn').textContent='결과를 불러오는 중입니다.';$('rows').textContent='';$('sum').textContent='';
   try{T=await(await connect()).tally()}catch(e){console.error(e);$('rn').textContent='결과를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.';return}
@@ -119,7 +143,7 @@ async function send(){
 }
 $('vote').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||busy)return;const i=b.closest('.card').dataset.i;if(v[i]===b.dataset.v)delete v[i];else v[i]=b.dataset.v;keep();paint()});
 $('clr').addEventListener('click',()=>{v={};keep();paint()});
-$('go').addEventListener('click',send);$('see').addEventListener('click',results);$('sit').addEventListener('click',sit);$('king').addEventListener('click',()=>show('done','dh'));
+$('go').addEventListener('click',send);$('see').addEventListener('click',results);$('sit').addEventListener('click',again);$('king').addEventListener('click',()=>show('done','dh'));
 paint();
 if(!C.firebase)$('note').textContent='아직 투표를 열지 않았습니다.';
 else{
