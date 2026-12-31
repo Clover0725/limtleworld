@@ -20,7 +20,7 @@ h1{position:absolute;left:max(14px,calc(50vw - 590px));bottom:calc(5vw + 12px);f
 .grp{margin:30px 16px 8px;font-size:20px}
 .card{position:relative;display:grid;grid-template-columns:47% minmax(0,1fr);min-height:112px;background:var(--k2);overflow:hidden}
 .pic{position:relative;background:var(--c);clip-path:polygon(0 0,100% 0,calc(100% - var(--sl) - 7px) 100%,0 100%)}
-.art{position:absolute;inset:0;background:url(cards.webp?v=15fad8c3);background-size:700% 200%;clip-path:polygon(0 0,calc(100% - 9px) 0,calc(100% - var(--sl) - 16px) 100%,0 100%)}
+.art{position:absolute;inset:0;background:url(cards.webp?v=3f06d83d);background-size:700% 200%;clip-path:polygon(0 0,calc(100% - 9px) 0,calc(100% - var(--sl) - 16px) 100%,0 100%)}
 .side{display:grid;grid-template-rows:1fr auto}.nm{align-self:center;padding:8px 10px 6px 2px;line-height:1.2}.nm b{display:block;font-size:17px;letter-spacing:-.03em;overflow-wrap:anywhere}.nm span{font-size:14px;color:var(--dim)}
 .two{display:grid;grid-template-columns:1fr 1fr;margin-left:-14px}.two button{min-height:46px;font-weight:700;font-size:17px;background:#2A2221;color:#CFC5B8;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);margin-right:-6px}.two button+button{margin-right:0;clip-path:polygon(9px 0,100% 0,100% 100%,0 100%)}
 .two [data-v=k][aria-pressed=true]{background:var(--y);color:#000}.two [data-v=d][aria-pressed=true]{background:var(--red);color:#fff}
@@ -61,20 +61,20 @@ dialog h2{font-size:38px;letter-spacing:-.05em;margin:18px 0 8px}dialog dl{margi
 dialog ul{margin:0 0 18px;padding-left:19px;color:var(--dim)}dialog .go{width:100%;clip-path:none;padding:0}
 @media(prefers-reduced-motion:reduce){header img,#quote i{animation:none}#sit,#tip{display:none}}
 </style></head><body>
-<header id="top"><img src="hero.webp?v=15fad8c3" width="1984" height="828" alt="노을 진 하늘 아래 거대한 로봇 둘을 뒤에 두고, 두건 안에 불타는 시계 머리를 한 둠이 두 팔을 벌리고 서 있는 그림"><button id="what">림틀월드란?</button><div class="ttl"><h1>림틀월드</h1><p id="quote" aria-label="단테는 웃고 있다."></p></div></header>
+<header id="top"><img src="hero.webp?v=3f06d83d" width="1984" height="828" alt="노을 진 하늘 아래 거대한 로봇 둘을 뒤에 두고, 두건 안에 불타는 시계 머리를 한 둠이 두 팔을 벌리고 서 있는 그림"><button id="what">림틀월드란?</button><div class="ttl"><h1>림틀월드</h1><p id="quote" aria-label="단테는 웃고 있다."></p></div></header>
 <dialog id="info" aria-labelledby="ih"><h2 id="ih">림틀월드란?</h2><p>오래된 리세티어표를 투표로 고치는 곳. 지금은 0티어 인격만 받는다.</p>
 <dl><dt class="y">유지</dt><dd>0티어에 그대로 둔다.</dd><dt class="r">강등</dt><dd>1티어로 내린다. 강등 표가 <span id="i1"></span>% 이상이면 실제로 내려간다.</dd><dt>보류</dt><dd>강등이 <span id="i2"></span>%를 채웠어도 그 인격이 받은 표가 <span id="i3"></span>표 미만이면 내리지 않고 둔다.</dd></dl>
 <ul><li>3동기화, 단일 인격 성능, 거던 밖 기준</li><li>모르는 인격은 안 골라도 된다</li><li>1인 1회, 완료하면 못 바꾼다</li><li>마감 뒤 결과를 리세티어표에 반영한다</li></ul>
 <button class="go" id="close">닫기</button></dialog>
 <main class="w">
 <section id="vote"><div class="info"><h2>0티어, 남길까 내릴까</h2><p>3동기화 / 단일 인격 성능 / 거던 밖</p><p id="note"></p></div><div class="list" id="g0"></div><h2 class="grp">발푸르기스의 밤</h2><div class="list" id="g1"></div></section>
-<section id="done" hidden><div id="stage" role="img" aria-label="왕좌에 앉은 신황제 둠, 머리는 불타는 시계"><img src="throne.webp?v=15fad8c3" alt=""><div class="dark"></div><div class="rift"><i></i><i></i></div><img class="king" src="king.webp?v=15fad8c3" alt=""><img class="head" src="clock.webp?v=15fad8c3" alt=""><canvas></canvas><svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none"><path/></svg><b class="fx f1">쿵!</b><b class="fx f2">째깍</b><p class="say"></p></div><div class="txt"><h2 id="dh" tabindex="-1">투표 완료</h2><p id="ds"></p><p id="tip">계속 눌러보면 뭐 나올 수도?</p><div class="act"><button class="go" id="see">결과 보기</button><button class="lnk" id="sit">다시 앉히기</button></div></div></section>
+<section id="done" hidden><div id="stage" role="img" aria-label="왕좌에 앉은 신황제 둠, 머리는 불타는 시계"><img src="throne.webp?v=3f06d83d" alt=""><div class="dark"></div><div class="rift"><i></i><i></i></div><img class="king" src="king.webp?v=3f06d83d" alt=""><img class="head" src="clock.webp?v=3f06d83d" alt=""><canvas></canvas><svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none"><path/></svg><b class="fx f1">쿵!</b><b class="fx f2">째깍</b><p class="say"></p></div><div class="txt"><h2 id="dh" tabindex="-1">투표 완료</h2><p id="ds"></p><p id="tip">계속 눌러보면 뭐 나올 수도?</p><div class="act"><button class="go" id="see">결과 보기</button><button class="lnk" id="sit">다시 앉히기</button></div></div></section>
 <section id="res" hidden><div class="rt"><h2 id="rh" tabindex="-1">0티어 결과</h2><!-- 임시: 표 취소 --><button id="undo" tabindex="-1" aria-hidden="true"></button><p id="sum"></p><p id="rn"></p><button class="lnk" id="king" hidden>신황제 다시 보기</button></div><div class="list" id="rows"></div></section>
 </main>
 <div class="bar"><div class="w"><div class="st"><span id="cnt" role="status"></span><div class="tick" id="tick" aria-hidden="true"></div><span id="err" role="alert"></span></div><button id="clr">초기화</button><button class="go" id="go">완료하기</button></div></div>
 <script type="module">
-import {config as C,items as IT} from './config.js?v=15fad8c3';
-import {actor} from './motion.js?v=15fad8c3';
+import {config as C,items as IT} from './config.js?v=3f06d83d';
+import {actor} from './motion.js?v=3f06d83d';
 const $=i=>document.getElementById(i),KEY='limtleworld-'+C.round,V='13.5.1';
 const closes=new Date(C.closes),closed=()=>Date.now()>=closes;
 let v={},view='vote',voted=false,busy=false,T=null,api;

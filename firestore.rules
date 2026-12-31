@@ -55,6 +55,8 @@ service cloud.firestore {
             && !c.hasAll(['k13', 'd13']);
         }
         allow get: if request.auth != null && request.auth.uid == uid;
+        // 표 목록은 확인 페이지(admin.html)를 여는 주인만 읽는다. 번호는 그 페이지가 채워 준다.
+        allow list: if request.auth != null && request.auth.uid in ['ADMIN_ID'];
         allow create: if round == 't0-1' && request.auth != null && request.auth.uid == uid
           && request.time < timestamp.value(1799334000000)
           && request.resource.data.keys().hasOnly(['c', 'at'])
