@@ -23,6 +23,16 @@ export async function actor(el,still){
   const puffT=doodle(g=>{const B=[[42,72,26],[70,48,30],[92,76,24],[66,84,28]];for(const [c,p] of [['#0a0809',6],['#fff',0]]){g.fillStyle=c;for(const [x,y,r] of B){g.beginPath();g.arc(x,y,r+p,0,7);g.fill()}}});
   const starT=doodle(g=>{g.beginPath();for(let i=0;i<16;i++){const r=i%2?24:i%4?48:58,a=i/8*PI;g.lineTo(64+cos(a)*r,64+sin(a)*r)}g.closePath();g.lineWidth=9;g.strokeStyle='#0a0809';g.stroke();g.fillStyle='#F4B80F';g.fill()});
   const sweatT=doodle(g=>{g.beginPath();g.moveTo(64,10);g.bezierCurveTo(74,48,98,62,98,86);g.arc(64,86,34,0,PI);g.bezierCurveTo(30,62,54,48,64,10);g.lineWidth=9;g.strokeStyle='#0a0809';g.stroke();g.fillStyle='#8fd8ff';g.fill()});
+  const eyeT=doodle(g=>{g.beginPath();g.arc(64,64,56,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=3;g.strokeStyle='#D9261C';for(let i=0;i<9;i++){const a=i*.7+.2;g.beginPath();g.moveTo(64+cos(a)*55,64+sin(a)*55);g.lineTo(64+cos(a+.12)*44,64+sin(a+.12)*44);g.lineTo(64+cos(a-.05)*34,64+sin(a-.05)*34);g.stroke()}g.beginPath();g.arc(64,64,56,0,7);g.lineWidth=8;g.strokeStyle='#0a0809';g.stroke()});
+  const dotT=doodle(g=>{g.beginPath();g.arc(64,64,60,0,7);g.fillStyle='#0a0809';g.fill();g.beginPath();g.arc(44,42,15,0,7);g.fillStyle='#fff';g.fill()});
+  const tubeT=doodle(g=>{const c=g.createLinearGradient(0,0,128,0);c.addColorStop(0,'#c9a9a4');c.addColorStop(.5,'#fff');c.addColorStop(1,'#c9a9a4');g.fillStyle=c;g.fillRect(6,0,116,128);g.fillStyle='#0a0809';g.fillRect(4,0,15,128);g.fillRect(109,0,15,128)});
+  // 도망치는 둘은 왕좌 그림 밖, 화면 전체를 가로지른다
+  const over=document.createElement('div');over.setAttribute('aria-hidden','true');over.style.cssText='position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5;display:none';
+  over.innerHTML='<i></i>'.repeat(8)+'<u></u><u></u><b class="fx">파우웅!!</b>';document.body.append(over);
+  const dust=[...over.querySelectorAll('i')],[girl,beast]=over.querySelectorAll('u'),cry=over.querySelector('b');
+  for(const d of dust)d.style.cssText='position:absolute;left:0;top:0;background:#fff;border:3px solid #0a0809;border-radius:50%';
+  const RUNIMG='run.webp'+new URL(import.meta.url).search;await(async()=>{const i=new Image;i.src=RUNIMG;await i.decode()})();
+  for(const e of [girl,beast])e.style.cssText=`position:absolute;left:0;top:0;background:url(${RUNIMG}) 0 0/400% 100%`;
   const $=c=>el.querySelector(c),bang=$('.f1'),tick=$('.f2'),line=$('.say'),rift=$('.rift'),dark=$('.dark'),lines=$('.lines path');
   let view={x:0,y:0,s:1,w:1,h:1},raf=0,t0=0,mode='',done,kind=0,warp=null; // warp: 카메라나 몸 전체를 한꺼번에 찌그러뜨리는 함수
 
@@ -77,7 +87,7 @@ export async function actor(el,still){
   const boing=(a,f=15,d=4.6)=>a<0?0:-Math.exp(-d*a)*cos(f*a);              // -1에서 튀어 올랐다가 0으로
   const bow=a=>ss(-.28,-.05,a)*(1-ss(.05,.4,a)),crush=a=>a<0?0:Math.exp(-7*a)*ss(0,.04,a);
   const puff=a=>ss(-.26,.03,a)*(1-ss(.1,.42,a))-.25*sin(Math.max(0,a-.42)*12)*Math.exp(-5*Math.max(0,a-.42));
-  const pose=({S=0,B=0,C=0,P=0,hgt=1,fat=0,tap=0,x:ox=0,y:oy=0,sx=1,sy=1,rot=0,t=0,wag=0})=>(u,v)=>{
+  const pose=({S=0,B=0,C=0,P=0,hgt=1,fat=0,tap=0,x:ox=0,y:oy=0,sx=1,sy=1,rot=0,t=0,wag=0,lean=0})=>(u,v)=>{
     const h=1-v,y0=v*H,side=Math.abs(u-.47)*2,cape=ss(.35,.95,side)*ss(.95,.5,h),up=cl((SEAT-y0)/470),leg=cl((y0-SEAT)/(H-SEAT)),wide=1+(1/Math.sqrt(hgt)-1)*.85;
     let x=(u-.47)*W,y=y0<SEAT?SEAT-(SEAT-y0)*(1-.26*B)*hgt:y0;
     y-=S*92*(1-leg);x*=mix(1,wide,ss(1,.75,side*leg))*(1+.2*B*up)*(1+.2*C*leg*ss(1,.7,side));
@@ -85,7 +95,7 @@ export async function actor(el,still){
     y-=cape*170*P*(1-leg);x+=cape*Math.sign(u-.47)*60*Math.max(0,P)+cape*7*sin(h*9+u*5-t*7);
     if(fat){const b=fat*1.05*Math.exp(-(((y0-540)/190)**2));x+=x*b*ss(1.1,.4,side);y+=(y-540)*b*.3}
     if(tap){const R=270;x=mix(x,R*Math.tanh(x/R)*(1-.86*ss(0,1,leg)),tap);x+=tap*leg*26*sin(leg*7-t*55)}
-    x+=wag*sin(t*9)*24*up;
+    x+=wag*sin(t*9)*24*up+lean*46*up*up;
     const o=1-tap*ss(.8,1,side),a=x*sx,b=(y-PY)*sy;
     return[PX+ox+a*cos(rot)-b*sin(rot),PY+oy+a*sin(rot)+b*cos(rot),o,1];
   };
@@ -95,7 +105,28 @@ export async function actor(el,still){
     let x=u*CW-CX,y=v*CH-CY;const d=Math.hypot(x,y),f=ss(60,150,d);x+=f*9*sin(d*.07-t*9+y*.03);y+=f*6*sin(d*.06-t*8+x*.04);
     x*=sx*k;y*=sy*k;const r=n.r+rot;return[n.x+x*cos(r)-y*sin(r),n.y+dy+x*sin(r)+y*cos(r)];
   };
-  const LAND=[1.95,1.55,3.1],TICK=[.2,.55,.82,1.03,1.18,1.29,1.37],BLOW=1.68;
+  const LAND=[1.95,1.55],TICK=[.12,.42],GO=.75,POP=1.12;
+  const crossing=()=>GO+1.9+innerWidth/2400;           // 다 지나가는 때
+  function chase(t){ // 파우웅이 울면서 도망치고 괴물이 물어뜯으며 쫓아간다. 두 자세를 0.1초마다 바꾼다
+    const end=crossing();if(t<GO||t>end){over.style.display='none';return null}
+    const r=el.getBoundingClientRect(),z=Math.min(230,Math.max(120,r.height*.37)),wide=z*2.25,at=s=>mix(innerWidth+10,-wide-10,(s-GO)/(end-GO)),x=at(t);
+    const base=Math.max(z*1.25,Math.min(innerHeight-4,r.bottom-r.height*.02)),f=Math.floor(t*10)%2,hop=Math.abs(sin(t*10*PI/2)),gap=z*(.12+.13*sin(t*6.3));over.style.display='block';
+    for(const e of [girl,beast])e.style.width=e.style.height=z+'px';
+    girl.style.transform=`translate(${x}px,${base-z-hop*z*.1}px) rotate(${f?-7:5}deg)`;girl.style.backgroundPositionX=f*100/3+'%';
+    beast.style.transform=`translate(${x+z*.93+gap}px,${base-z*1.04+hop*z*.05}px) rotate(${f?4:-6}deg) scale(${f?1.16:1.24})`;beast.style.backgroundPositionX=(f+2)*100/3+'%';
+    cry.style.cssText=`left:0;top:0;opacity:1;font-size:${z*.27}px;transform:translate(${x+z*.12}px,${base-z*1.2-hop*z*.1}px) rotate(${f?-9:-3}deg)`;
+    dust.forEach((d,i)=>{const age=((t+i*.08)%.64),b=t-age,k=age/.64,s=z*(.1+.22*k)*(.7+.6*noise(i,2,3));d.style.opacity=b<GO?0:1-k*k;d.style.width=d.style.height=s+'px';d.style.transform=`translate(${at(b)+z*(.6+noise(i,1,4)*1.1)}px,${base-s-z*.18*k}px)`});
+    return{x:(x+z*.5-r.left)/r.width*W,y:(base-z*.5-r.top)/r.height*H,near:Math.exp(-(((x+wide/2-r.left-r.width/2)/r.width)**2))};
+  }
+  // 눈알이 시계판을 뚫고 튀어나온다. e는 튀어나온 정도, g는 바라보는 방향
+  function eyes(n,e,g,rim=1){
+    if(e<=.01)return;const c=cos(n.r),s=sin(n.r);
+    for(const k of [-1,1]){
+      const sx=n.x+c*k*27+s*6,sy=n.y+s*k*27-c*6,a=g-k*.17*(1+.2*sin(e*20)),L=e*(k>0?165:145),z=(46+68*Math.min(1.25,e))*rim,x=sx+cos(a)*L,y=sy+sin(a)*L,w0=13,w1=z*.3;
+      draw(tubeT,(u,v)=>{const w=mix(w0,w1,v)*(u-.5)*2,q=v*L;return[sx+cos(a)*q-sin(a)*w,sy+sin(a)*q+cos(a)*w]},0,1,6);
+      sprite(eyeT,x,y,z*1.12,a);sprite(dotT,x+cos(a)*z*.27,y+sin(a)*z*.27,z*.36);
+    }
+  }
   const room=a=>{const w=boing(a,19,5);draw(hall,(u,v)=>[W*(.5+(u-.5)*(1.02-.05*w*(1-v))),H*(1.02-(1-v)*(1.04+.09*w))],0,8,8)}; // 왕좌도 같이 출렁
   // 하늘에서 떨어져 납작해졌다가 뽀용 튀어 오르고, 엉덩이로 한 번 더 뛴다
   const land=(a,t)=>{
@@ -114,13 +145,23 @@ export async function actor(el,still){
       const [f,Z]=dashKing(Math.min(t,CUT-.02));draw(king,f);const n=neck(f);n.r=clampA(n.r);head(n,Math.min(t,CUT)*1.6,0,s<0?.1*sin(t*30):.25*boing(s,18,6),0,Z);
       warp=null;burst(starT,W*.5,H*.45,s,9,430,120);return;
     }
+    if(kind===2){ // 앉아서 째깍거리다가, 지나가는 둘을 보고 눈이 튀어나온다
+      const p=chase(t),end=crossing(),b=t-POP,back=t-end-.12,far=p||{x:t<GO?W:-W*.3,y:H*.8,near:0},side=cl((far.x-PX)/(W*.6),-1,1)*ss(GO-.2,GO+.1,t)*(1-ss(.35,.8,back));
+      const jolt=b>0&&back<0?boing(b,17,5):0,shut=back>0?boing(back,20,6):0;
+      room(9);const f=pose({t,lean:side,hgt:b>0?(back<0?1.09-.3*jolt*-1*ss(0,.05,b):1+.12*shut):1,P:b>0&&back<0?.45*Math.exp(-2*b)+.18:0,C:back>0?.7*crush(back):0,x:p?3*p.near*sin(t*70):0});draw(king,f);
+      const n=neck(f);let rot=side*.3;for(const T of [...TICK,end+.95]){const z=t-T;if(z>0)rot+=.32*Math.exp(-7*z)*cos(z*24)}
+      n.r=clampA(n.r);head(n,t,b>0&&back<0?-46*Math.exp(-3*b)*Math.abs(cos(b*9)):0,rot,back>0?-.22*shut*-1:.12*jolt);
+      const e=b<0?0:back<0?ss(0,.05,b)*(1+.55*boing(b-.03,21,4.2)*-1*Math.exp(-b)):Math.max(0,1-inn(back/.09))+(back>.09?0:0);
+      eyes({x:n.x,y:n.y+(b>0&&back<0?-46*Math.exp(-3*b)*Math.abs(cos(b*9)):0),r:rot},Math.max(0,e),Math.atan2(far.y-n.y,far.x-n.x));
+      if(b>0)burst(starT,n.x,n.y,b,8,300,90,.8,.45);if(back>.35)for(const x of [96]){const z=back-.35;if(z<.8)sprite(sweatT,n.x+x,n.y-40+110*z*z,56,.3,1-ss(.55,.8,z))}
+      return;
+    }
     room(a);
     const seat=pose({t});let n;
     if(a>=-.13){
       const f=pose(land(a,t));draw(king,f);n=neck(f);
       if(kind===0){const F=.5;if(a>F-.16){const k=cl((a-F+.16)/.16);head(n,t,a<F?-900*(1-k*k):plop(a,F),a<F?-3*(1-k):.3*boing(a-F,14,4),a<F?-.12:-.32*boing(a-F,20,7)*-1)}} // 머리는 한 박자 늦게 온다
       else if(kind===1){const k=inn((a-.02)/.26);head({x:mix(PX,n.x,k),y:mix(300,n.y,k),r:n.r*k},t,plop(a,.28),.5*(1-k)*sin(t*40)+.25*boing(a-.28,14,4)*(a>.28?1:0),-.3*Math.exp(-7*Math.max(0,a-.28))*(a>.28?1:0))}
-      else{const k=cl(a/.52);head(n,t,a<0?0:a<.52?-420*sin(k*PI):plop(a,.52),a<0?0:k*4*PI,a>.52?-.3*Math.exp(-7*(a-.52)):0)}
     }else if(kind===1){ // 움츠렸다가 몸만 슝 날아가고 머리는 공중에 남는다
       const c=ss(0,.17,t),k=cl((t-.3)/.17),low=pose({t,hgt:1-.5*c+.02*sin(t*90)*c,C:c*.6,P:-.15*c}),m=t-.42;
       if(k<1){const f=k<=0?low:pose({t,y:-1450*k*k,sy:1+.9*k,sx:1-.3*k,tap:ss(0,.35,k),hgt:.5+.5*ss(0,.3,k)});draw(king,f)}
@@ -129,13 +170,6 @@ export async function actor(el,still){
       head(n,t,0,t>1.05?.09*sin(t*75):0,.16*boing(m,16,6)*(m>0?1:0));
       for(const [s,x] of [[.8,-78],[1.02,88]]){const z=t-s;if(z>0)sprite(sweatT,n.x+x+Math.sign(x)*50*z,n.y-60-90*z+420*z*z,54,x<0?-.4:.4,ss(0,.06,z))}
       burst(puffT,PX,SEAT+90,t-.31,9,330,170,.4,.6);
-    }else if(kind===2){ // 째깍 소리마다 부풀다가 바람이 빠지며 온 방을 날아다닌다
-      const w=t-BLOW,q=cl(w/1.05);let fat=0,spin=0;TICK.forEach((T,i)=>{const z=t-T;if(z>0){fat+=(.13+.02*i)*(1+.9*boing(z,26,9)*-1*ss(0,.03,z));spin+=PI/6*(1+boing(z,30,10))}});
-      if(w<0){const j=ss(.8,1.6,t)*5;const f=pose({t,fat,x:j*sin(t*83),S:fat*.35,P:fat*.25});draw(king,f);n=neck(f);head(n,t,0,spin,.02*sin(t*70)*fat);
-        if(t>1.1)for(const x of [-105,110]){const z=((t-1.1)*2.4+(x>0?.5:0))%1;sprite(sweatT,n.x+x*(1+.5*z),n.y-50-70*z+120*z*z,50,x<0?-.5:.5,1-ss(.7,1,z))}}
-      else{const at=k=>[300*sin(k*15)*ss(0,.12,k),-60-250*sin(k*11.3)*ss(0,.15,k)-1300*inn((k-.8)/.2)],[x,y]=at(q),[x1,y1]=at(q+.01),r=Math.atan2(x1-x,-(y1-y)),sc=mix(1,.42,ss(0,.3,q));
-        for(let i=6;i>0;i--){const k=q-i*.028;if(k>0){const [a1,b1]=at(k);sprite(puffT,PX+a1,PY+b1,60+16*i,i*2,.95-.13*i)}}
-        const f=pose({t,x,y,sx:sc*(1+.12*sin(t*70)),sy:sc*(1.15-.12*sin(t*70)),rot:r,tap:ss(0,.08,q),fat:.8*(1-q)});draw(king,f);n=neck(f);head({...n,r},t,0,t*6,0,sc)}
     }
     burst(puffT,PX,SEAT+120,a,10,420,190,.35);burst(starT,PX,SEAT-40,a,8,430,110,.8);
   }
@@ -244,17 +278,17 @@ export async function actor(el,still){
   const say=(s,t,a,b)=>{const k=cl(Math.floor((t-a)/.055),0,s.length);line.textContent=s.slice(0,k);line.style.opacity=t<a?0:1-ss(b-.25,b,t)};
   const shake=(a,p=1)=>{const k=a<0?0:p*Math.exp(-9*a);el.style.transform=k>.02?`translate(${9*k*sin(a*70)}px,${12*k*cos(a*61)}px)`:''};
 
-  const quiet=()=>{for(const e of [bang,tick,dark,line])e.style.opacity=0;rift.style.visibility='hidden';lines.parentNode.style.opacity=0;el.style.transform=''};
+  const quiet=()=>{for(const e of [bang,tick,dark,line])e.style.opacity=0;over.style.display='none';rift.style.visibility='hidden';lines.parentNode.style.opacity=0;el.style.transform=''};
   function frame(now){
     raf=requestAnimationFrame(frame);const t=(now-t0)/1000;
     gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
     bang.style.opacity=tick.style.opacity=0;warp=null;
     if(mode==='king'){
-      drawKing(t);const a=t-LAND[kind];speed(t,kind===0&&t<CUT?.85:0,'#fff');shake(kind===0&&a<-.2?t-CUT:a,1.5);
+      drawKing(t);const a=t-LAND[kind];speed(t,kind===0&&t<CUT?.85:0,'#fff');if(kind<2)shake(kind===0&&a<-.2?t-CUT:a,1.5);else shake(t-POP);
       if(kind===0)fx(bang,'철퍽!',t-CUT,8,60,-12,1.15,.5);
       if(kind===1){fx(bang,'슝!',t-.31,58,40,12);fx(tick,'…?',t-.62,66,20,8,1,.8)}
-      if(kind===2){TICK.forEach((T,i)=>{if(t>=T&&!(t>=TICK[i+1]))fx(i%2?bang:tick,'째깍',t-T,i%2?5:62,i%2?14:10+i*3,i%2?-14:12,.8+i*.07,.3)});fx(bang,'푸쉬이익',t-BLOW,8,72,-6,1,1)}
-      fx(bang,'쿵!',a,7,60,-14,1.2,.4);fx(tick,'뽀용',a-.25,62,30,12,1,.5);
+if(kind===2){const end=crossing();[...TICK,end+.95].forEach((T,i)=>fx(i%2?bang:tick,'째깍',t-T,i%2?6:64,12,i%2?-14:12,.9,.3));fx(tick,'두두두두',t-GO+.2,50,48,6,.95,.5);fx(bang,'띠용!!',t-POP,5,10,-14,1.2,.7);fx(bang,'쏙!',t-end-.18,64,16,10,1,.4)}
+      if(kind<2){fx(bang,'쿵!',a,7,60,-14,1.2,.4);fx(tick,'뽀용',a-.25,62,30,12,1,.5)}
     }else{
       const r=t-RUN;if(t<RIP)room(9);
       tear(t);dark.style.opacity=.97*night(t);dark.style.background=rift.lastElementChild.style.background=r>0&&t<SNAP?`radial-gradient(circle at 50% 45%,rgb(${110*ss(0,.4,r)|0},${14*ss(0,.4,r)|0},${10*ss(0,.4,r)|0}),#050304 72%)`:'';drawRip(t);speed(t,r>.2&&r<1.76?.8*ss(.2,.5,r):0,'#C3150F');
@@ -270,7 +304,7 @@ export async function actor(el,still){
   addEventListener('resize',()=>{if(mode)fit()});
   el.classList.add('live');
   return{
-    sit(n=0){done=null;kind=n%3;go('king')}, // 0 달려와 철퍽, 1 머리 두고 날아가기, 2 째깍째깍 풍선
+    sit(n=0){done=null;kind=n%3;go('king')}, // 0 달려와 철퍽, 1 머리 두고 날아가기, 2 도망치는 둘을 보고 눈 튀어나오기
     rip(){return new Promise(r=>{go('rip');done=r})},
     stop(){cancelAnimationFrame(raf);mode='';done=null;quiet()}
   };
