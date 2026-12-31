@@ -31,7 +31,7 @@ h1{position:absolute;left:max(14px,calc(50vw - 590px));bottom:calc(5vw + 12px);f
 .bar{position:sticky;bottom:0;margin-top:34px;background:#000;border-top:3px solid var(--y);z-index:2}.bar .w{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:stretch}.bar .st{padding:9px 6px 9px 16px;font-size:14px}
 .tick{display:flex;gap:3px;margin-top:5px;max-width:420px}.tick i{flex:1;height:9px;background:#3A3130;transform:skewX(-14deg)}.tick .k{background:var(--y)}.tick .d{background:var(--red)}.tick .x{background:#8D837A}
 #err{color:#FF7A6E;display:block}#err:empty{display:none}#clr{padding:0 14px;color:var(--dim);text-decoration:underline;text-underline-offset:4px}
-.go{background:var(--y);color:#000;font-weight:700;font-size:19px;min-height:60px;padding:0 24px 0 34px;clip-path:polygon(16px 0,100% 0,100% 100%,0 100%)}.go:disabled{background:#3A3130;color:#8D837A}#clr:disabled{opacity:.4}
+.go{background:var(--y);color:#000;font-weight:700;font-size:19px;min-height:60px;padding:0 24px 0 34px;clip-path:polygon(16px 0,100% 0,100% 100%,0 100%)}.go.yet:not(:disabled){background:#6B4D25;color:#EFE5DA}.card.miss{box-shadow:inset 0 0 0 3px var(--y)}.card.miss .two button{background:#5A4322;color:#fff}.go:disabled{background:#3A3130;color:#8D837A}#clr:disabled{opacity:.4}
 /* 완료와 결과 */
 #done{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 40px;align-items:center;padding:0 0 30px}#dh,#rh{font-size:clamp(50px,11vw,92px);line-height:1;letter-spacing:-.06em}h2:focus{outline:0}
 .txt{padding:0 16px}.txt p{margin-top:10px}.act{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;align-items:center}.act .go{min-height:54px}.lnk{min-height:46px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--red);text-decoration-thickness:3px}
@@ -64,12 +64,12 @@ dialog ul{margin:0 0 18px;padding-left:19px;color:var(--dim)}dialog .go{width:10
 <header id="top"><img src="hero.webp?v=3f06d83d" width="1984" height="828" alt="노을 진 하늘 아래 거대한 로봇 둘을 뒤에 두고, 두건 안에 불타는 시계 머리를 한 둠이 두 팔을 벌리고 서 있는 그림"><button id="what">림틀월드란?</button><div class="ttl"><h1>림틀월드</h1><p id="quote" aria-label="단테는 웃고 있다."></p></div></header>
 <dialog id="info" aria-labelledby="ih"><h2 id="ih">림틀월드란?</h2><p>오래된 리세티어표를 투표로 고치는 곳. 지금은 0티어 인격만 받는다.</p>
 <dl><dt class="y">유지</dt><dd>0티어에 그대로 둔다.</dd><dt class="r">강등</dt><dd>1티어로 내린다. 강등 표가 <span id="i1"></span>% 이상이면 실제로 내려간다.</dd><dt>보류</dt><dd>강등이 <span id="i2"></span>%를 채웠어도 그 인격이 받은 표가 <span id="i3"></span>표 미만이면 내리지 않고 둔다.</dd><dt class="x">없음·<br>모름</dt><dd>없거나 써 본 적 없어서 모르는 인격. 비율에도 표 수에도 들어가지 않는다.</dd></dl>
-<ul><li>3동기화, 단일 인격 성능, 거던 밖 기준</li><li>안 고르고 넘어가도 없음·모름과 똑같다</li><li>1인 1회, 완료하면 못 바꾼다</li><li>마감 뒤 결과를 리세티어표에 반영한다</li></ul>
+<ul><li>3동기화, 단일 인격 성능, 거던 밖 기준</li><li>14개 인격 모두 셋 중 하나를 골라야 완료할 수 있다</li><li>1인 1회, 완료하면 못 바꾼다</li><li>마감 뒤 결과를 리세티어표에 반영한다</li></ul>
 <button class="go" id="close">닫기</button></dialog>
 <main class="w">
 <section id="vote"><div class="info"><h2>0티어, 남길까 내릴까</h2><p>3동기화 / 단일 인격 성능 / 거던 밖</p><p id="note"></p></div><div class="list" id="g0"></div><h2 class="grp">발푸르기스의 밤</h2><div class="list" id="g1"></div></section>
 <section id="done" hidden><div id="stage" role="img" aria-label="왕좌에 앉은 신황제 둠, 머리는 불타는 시계"><img src="throne.webp?v=3f06d83d" alt=""><div class="dark"></div><div class="rift"><i></i><i></i></div><img class="king" src="king.webp?v=3f06d83d" alt=""><img class="head" src="clock.webp?v=3f06d83d" alt=""><canvas></canvas><svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none"><path/></svg><b class="fx f1">쿵!</b><b class="fx f2">째깍</b><p class="say"></p></div><div class="txt"><h2 id="dh" tabindex="-1">투표 완료</h2><p id="ds"></p><p id="tip">계속 눌러보면 뭐 나올 수도?</p><div class="act"><button class="go" id="see">결과 보기</button><button class="lnk" id="sit">다시 앉히기</button></div></div></section>
-<section id="res" hidden><div class="rt"><h2 id="rh" tabindex="-1">0티어 결과</h2><!-- 임시: 표 취소 --><button id="undo" tabindex="-1" aria-hidden="true"></button><p id="sum"></p><p id="rn"></p><button class="lnk" id="king" hidden>신황제 다시 보기</button></div><div class="list" id="rows"></div></section>
+<section id="res" hidden><div class="rt"><h2 id="rh" tabindex="-1">0티어 결과</h2><!-- 임시: 표 취소 --><button id="undo" tabindex="-1" aria-hidden="true"></button><p id="sum"></p><p id="rn"></p><p id="nov" hidden>모두 없음·모름이라 내 표는 저장하지 않았다. <button class="lnk" id="back">다시 고르기</button></p><button class="lnk" id="king" hidden>신황제 다시 보기</button></div><div class="list" id="rows"></div></section>
 </main>
 <div class="bar"><div class="w"><div class="st"><span id="cnt" role="status"></span><div class="tick" id="tick" aria-hidden="true"></div><span id="err" role="alert"></span></div><button id="clr">초기화</button><button class="go" id="go">완료하기</button></div></div>
 <script type="module">
@@ -117,9 +117,9 @@ const load=c=>{v={};c.forEach(a=>v[a.slice(1)]=a[0])};
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}};
 function paint(){
   document.querySelectorAll('.card').forEach(c=>{const a=v[c.dataset.i];c.classList.toggle('k',a==='k');c.classList.toggle('d',a==='d');c.classList.toggle('x',a==='x');c.querySelector('.stamp').textContent=({k:'유지',d:'강등',x:'없음·모름'})[a]||'';c.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===a);b.disabled=busy})});
-  const p=Object.values(v),n=p.length,m=code().length,on=view==='vote';
-  $('cnt').textContent=n?m?`${n}/${IT.length}`:'유지나 강등을 하나는 골라야 함':'없거나 모르는 인격은 넘겨도 됨';$('tick').innerHTML=IT.map((_,i)=>`<i class="${v[i]||''}"></i>`).join('');
-  $('go').disabled=busy||!m||!C.firebase;$('go').textContent=busy?'보내는 중':'완료하기';$('clr').disabled=busy||!n;
+  const p=Object.values(v),n=p.length,on=view==='vote';
+  $('cnt').textContent=n<IT.length?`${IT.length}개 중 ${IT.length-n}개 남음`:'모두 골랐음';$('tick').innerHTML=IT.map((_,i)=>`<i class="${v[i]||''}"></i>`).join('');
+  $('go').disabled=busy||!C.firebase;$('go').classList.toggle('yet',n<IT.length);if(n===IT.length)document.querySelectorAll('.miss').forEach(c=>c.classList.remove('miss'));$('go').textContent=busy?'보내는 중':'완료하기';$('clr').disabled=busy||!n;
   $('vote').hidden=$('top').hidden=!on;document.querySelector('.bar').hidden=!on;
   $('done').hidden=view!=='done';$('res').hidden=view!=='res';
   $('ds').textContent=`유지 ${p.filter(a=>a==='k').length}, 강등 ${p.filter(a=>a==='d').length}`;
@@ -132,7 +132,7 @@ const hint=on=>$('tip').style.visibility=on?'visible':'hidden';
 const sit=(n=0)=>{sits=n;torn=false;$('sit').disabled=false;$('sit').textContent='다시 앉히기';hint(n>0);act?.sit(n)};
 const rip=async()=>{torn=true;$('sit').disabled=true;hint(false);await act.rip();$('sit').disabled=false;$('sit').textContent='신황제 되살리기'};
 const again=()=>{if(torn)return sit();const n=sits+1;if(n>=3)return rip();sit(n)};
-const show=(x,f)=>{view=x;paint();calm();if(x==='done')sit();$('king').hidden=!voted;scrollTo(0,0);if(f)$(f).focus({preventScroll:true})};
+const show=(x,f)=>{view=x;paint();calm();if(x==='done')sit();$('king').hidden=!voted;$('nov').hidden=voted||closed()||x!=='res';scrollTo(0,0);if(f)$(f).focus({preventScroll:true})};
 async function results(){
   show('res','rh');$('rn').textContent='결과를 불러오는 중입니다.';$('rows').textContent='';$('sum').textContent='';
   try{T=await(await connect()).tally()}catch(e){console.error(e);$('rn').textContent='결과를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.';return}
@@ -143,7 +143,15 @@ async function results(){
   $('sum').textContent=`${T.n||0}명 투표, ${closed()?'최종':'진행 중'} / 강등 ${m}, ${h?`보류 ${h}, `:''}유지 ${R.length-m-h}`;
   $('rows').innerHTML=R.map(({x,i,n,p,down,hold})=>{const me=v[i];return `<div class="row${down?' down':''}">${pic(x,i)}${name(x)}<div class="r">${n?`<small>강등</small><b class="pc">${Math.floor(p*10)/10}%</b>`:''}<small>${n?n+'표':'표 없음'}${voted&&(me==='k'||me==='d')?` / 나는 ${me==='k'?'유지':'강등'}`:''}</small></div>${down?'<span class="stamp">1티어로</span>':hold?'<span class="stamp hold">보류</span>':''}<div class="meter" style="--cut:${C.cut}%"><i style="width:${p.toFixed(1)}%"></i></div></div>`}).join('');
 }
+// 다 고르기 전에 누르면 안 고른 첫 인격으로 데려간다
+function missing(){
+  const L=[...document.querySelectorAll('.card')].filter(c=>!v[c.dataset.i]);document.querySelectorAll('.card').forEach(c=>c.classList.toggle('miss',L.includes(c)));
+  if(!L.length)return false;
+  $('err').textContent='아직 안 고른 인격이 있습니다.';L[0].scrollIntoView({block:'center',behavior:still?'auto':'smooth'});L[0].querySelector('button').focus({preventScroll:true});return true;
+}
 async function send(){
+  if(missing())return;
+  if(!code().length)return results(); // 전부 없음·모름이면 낼 표가 없으니 결과만 보여 준다
   busy=true;$('err').textContent='';paint();
   try{
     const a=await connect(),old=await a.mine();
@@ -155,8 +163,9 @@ async function send(){
     $('err').textContent=closed()?'투표가 끝났습니다.':e.code==='auth/too-many-requests'?'이 인터넷에서 참여가 몰렸습니다. 잠시 뒤 다시 눌러 주세요.':'표를 보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.';paint();
   }
 }
-$('vote').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||busy)return;const i=b.closest('.card').dataset.i;if(v[i]===b.dataset.v)delete v[i];else v[i]=b.dataset.v;keep();paint()});
-$('clr').addEventListener('click',()=>{v={};keep();paint()});
+$('vote').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||busy)return;const i=b.closest('.card').dataset.i;if(v[i]===b.dataset.v)delete v[i];else v[i]=b.dataset.v;b.closest('.card').classList.remove('miss');$('err').textContent='';keep();paint()});
+$('back').addEventListener('click',()=>show('vote'));
+$('clr').addEventListener('click',()=>{v={};$('err').textContent='';document.querySelectorAll('.miss').forEach(c=>c.classList.remove('miss'));keep();paint()});
 $('go').addEventListener('click',send);$('see').addEventListener('click',results);$('sit').addEventListener('click',again);$('king').addEventListener('click',()=>show('done','dh'));
 // 임시: 표 취소. 결과 글자 오른쪽의 안 보이는 버튼을 5번 누르면 내 표를 지우고 처음으로 간다.
 {let hits=0,last=0;$('undo').addEventListener('click',async()=>{
