@@ -19,7 +19,7 @@ export async function actor(el,still){
     for(const [a,b] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b);return x};
   const [king,clock,mahis,hall]=await Promise.all(['king.webp','clock.webp','mahis.webp','throne.webp'].map(tex));
   const $=c=>el.querySelector(c),bang=$('.f1'),tick=$('.f2'),line=$('.say'),rift=$('.rift'),dark=$('.dark'),lines=$('.lines path');
-  let view={x:0,y:0,s:1,w:1,h:1},raf=0,t0=0,mode='',done;
+  let view={x:0,y:0,s:1,w:1,h:1},raf=0,t0=0,mode='',done,ticks=false;
 
   const clampA=r=>Math.max(-.35,Math.min(.35,r));
   const noise=(i,j,k)=>{const x=sin(i*127.1+j*311.7+k*74.7)*43758.5453;return x-Math.floor(x)};
@@ -194,7 +194,7 @@ export async function actor(el,still){
     raf=requestAnimationFrame(frame);const t=(now-t0)/1000;
     gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
     if(mode==='king'){
-      drawKing(t);speed(t,t<CUT?.85:0,'#fff');const a=t-SIT,b=t-STOP;shake(a);text(bang,a<0?0:1-ss(.3,.5,a),mix(.4,1.1,out(a/.12)));text(tick,b<0?0:1-ss(.3,.5,b),mix(.4,1.1,out(b/.12)));
+      drawKing(t);speed(t,t<CUT?.85:0,'#fff');const a=t-SIT,b=t-STOP;shake(a);text(bang,a<0?0:1-ss(.3,.5,a),mix(.4,1.1,out(a/.12)));text(tick,!ticks||b<0?0:1-ss(.3,.5,b),mix(.4,1.1,out(b/.12)));
     }else{
       const r=t-RUN;tear(t);dark.style.opacity=.97*night(t);dark.style.background=rift.lastElementChild.style.background=r>0&&t<SNAP?`radial-gradient(circle at 50% 45%,rgb(${110*ss(0,.4,r)|0},${14*ss(0,.4,r)|0},${10*ss(0,.4,r)|0}),#050304 72%)`:'';drawRip(t);speed(t,r>.2&&t<SNAP?.8*ss(.2,.5,r):0,'#C3150F');
       if(r>0&&t<SNAP)drawRun(r);if(t>=SNAP)drawSeat(t);{const a=t-DOWN;text(bang,a<0?0:1-ss(.3,.5,a),mix(.4,1.1,out(a/.12)))}shake(t<RUN?t-RIP:t-DOWN,.9);
@@ -206,7 +206,8 @@ export async function actor(el,still){
   addEventListener('resize',()=>{if(mode)fit()});
   el.classList.add('live');
   return{
-    sit(){done=null;go('king')},
+    sit(tk=false){done=null;ticks=tk; // 째깍은 3번째와 4번째에만
+      go('king')},
     rip(){return new Promise(r=>{go('rip');done=r})},
     stop(){cancelAnimationFrame(raf);mode='';done=null;quiet()}
   };

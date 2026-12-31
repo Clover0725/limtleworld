@@ -50,7 +50,7 @@ h1{position:absolute;left:max(14px,calc(50vw - 590px));bottom:calc(5vw + 12px);f
 .say{position:absolute;left:0;right:0;bottom:5%;text-align:center;font:900 clamp(25px,6.4vw,42px)/1.2 "Noto Serif KR",Batang,serif;color:#fff;-webkit-text-stroke:7px #000;paint-order:stroke fill;opacity:0}
 #tip{color:var(--dim);margin-top:18px}#tip+.act{margin-top:6px}
 /* 첫 화면: 제목, 세로 대사, 설명 버튼 */
-.ttl{position:absolute;left:max(14px,calc(50vw - 590px));bottom:calc(5vw + 12px);display:flex;align-items:flex-end;gap:clamp(24px,calc(34vw - 82px),250px)}.ttl h1{position:static}
+.ttl{pointer-events:none;position:absolute;left:max(14px,calc(50vw - 590px));bottom:calc(5vw + 12px);display:flex;align-items:flex-end;gap:clamp(24px,calc(34vw - 82px),250px)}.ttl h1{position:static}
 #quote{writing-mode:vertical-rl;margin:0 0 .5em;font:900 clamp(24px,4.6vw,50px)/1 "Noto Serif KR",Batang,serif;letter-spacing:.1em;color:#fff;-webkit-text-stroke:.24em #000;paint-order:stroke fill;white-space:pre}
 #quote i{font-style:normal;display:inline-block;animation:chr .34s cubic-bezier(.2,.9,.2,1) calc(.7s + var(--i)*.11s) both}@keyframes chr{0%{opacity:0;transform:translateY(-.9em) scale(2.4);filter:blur(9px)}60%{opacity:1;filter:blur(0)}75%{transform:translateY(.08em) scale(.94)}100%{transform:none}}
 header img{animation:loom 1.9s cubic-bezier(.3,0,.2,1) both;transform-origin:49% 33%}@keyframes loom{0%{transform:scale(1.16);filter:brightness(.35)}88%{transform:scale(1.02);filter:brightness(1)}93%{transform:scale(1.07);filter:brightness(1.35)}100%{transform:none;filter:none}}
@@ -67,7 +67,7 @@ dialog ul{margin:0 0 18px;padding-left:19px;color:var(--dim)}dialog .go{width:10
 <button class="go" id="close">닫기</button></dialog>
 <main class="w">
 <section id="vote"><div class="info"><h2>0티어, 남길까 내릴까</h2><p>3동기화 / 단일 인격 성능 / 거던 밖</p><p id="note"></p></div><div class="list" id="g0"></div><h2 class="grp">발푸르기스의 밤</h2><div class="list" id="g1"></div></section>
-<section id="done" hidden><div id="stage" role="img" aria-label="왕좌에 앉은 신황제 둠, 머리는 불타는 시계"><img src="throne.webp" alt=""><div class="dark"></div><div class="rift"><i></i><i></i></div><img class="king" src="king.webp" alt=""><img class="head" src="clock.webp" alt=""><canvas></canvas><svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none"><path/></svg><b class="fx f1">쿵!</b><b class="fx f2">딸깍</b><p class="say"></p></div><div class="txt"><h2 id="dh" tabindex="-1">투표 완료</h2><p id="ds"></p><p id="tip">계속 눌러보면 뭐 나올 수도?</p><div class="act"><button class="go" id="see">결과 보기</button><button class="lnk" id="sit">다시 앉히기</button></div></div></section>
+<section id="done" hidden><div id="stage" role="img" aria-label="왕좌에 앉은 신황제 둠, 머리는 불타는 시계"><img src="throne.webp" alt=""><div class="dark"></div><div class="rift"><i></i><i></i></div><img class="king" src="king.webp" alt=""><img class="head" src="clock.webp" alt=""><canvas></canvas><svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none"><path/></svg><b class="fx f1">쿵!</b><b class="fx f2">째깍</b><p class="say"></p></div><div class="txt"><h2 id="dh" tabindex="-1">투표 완료</h2><p id="ds"></p><p id="tip">계속 눌러보면 뭐 나올 수도?</p><div class="act"><button class="go" id="see">결과 보기</button><button class="lnk" id="sit">다시 앉히기</button></div></div></section>
 <section id="res" hidden><div class="rt"><h2 id="rh" tabindex="-1">0티어 결과</h2><p id="sum"></p><p id="rn"></p><button class="lnk" id="king" hidden>신황제 다시 보기</button></div><div class="list" id="rows"></div></section>
 </main>
 <div class="bar"><div class="w"><div class="st"><span id="cnt" role="status"></span><div class="tick" id="tick" aria-hidden="true"></div><span id="err" role="alert"></span></div><button id="clr">초기화</button><button class="go" id="go">완료하기</button></div></div>
@@ -122,7 +122,7 @@ let sits=0,act=null,torn=false;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,ready=actor($('stage'),still).catch(e=>{console.error(e);return null}).then(a=>{act=a;if(!a)$('sit').hidden=$('tip').hidden=true;else if(view==='done')sit()});
 const calm=()=>{act?.stop();$('sit').disabled=false};
 const hint=on=>$('tip').style.visibility=on?'visible':'hidden';
-const sit=(n=0)=>{sits=n;torn=false;$('sit').disabled=false;$('sit').textContent='다시 앉히기';hint(n>0);act?.sit()};
+const sit=(n=0)=>{sits=n;torn=false;$('sit').disabled=false;$('sit').textContent='다시 앉히기';hint(n>0);act?.sit(n===3||n===4)};
 const rip=async()=>{torn=true;$('sit').disabled=true;hint(false);await act.rip();$('sit').disabled=false;$('sit').textContent='신황제 되살리기'};
 const again=()=>{if(torn)return sit();const n=sits+1;if(n>=5)return rip();sit(n)};
 const show=(x,f)=>{view=x;paint();calm();if(x==='done')sit();$('king').hidden=!voted;scrollTo(0,0);if(f)$(f).focus({preventScroll:true})};
