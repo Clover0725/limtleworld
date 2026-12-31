@@ -2,33 +2,48 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>림틀월드</title>
 <meta name="claude:search" content="림버스 컴퍼니 리세티어표의 0티어 인격을 하나씩 유지할지 강등할지 고르는 투표. 완료하면 신황제가 걸어와 왕좌에 털썩 앉고 시계 머리가 떨어지는 장난스러운 모션이 나오고, 계속 다시 앉히면 튀어나와 터지고, 이어서 인격별 유지·강등 비율과 판정을 막대로 본다. 위에 시계 머리 둠 그림이 있는 짙은 청록과 금색 화면의 카드 투표, 티어 투표, 인식 티어표.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@900&display=swap">
 <style>
-:root{--bg:#0A1110;--panel:#152321;--wine:#0D2B28;--ink:#F4E3AE;--dim:#B9BFA6;--line:#3B4F49;--red:#D8433D}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
-h1,h2,p{margin:0}.w{max-width:1160px;margin:auto;padding-inline:16px}
-header{position:relative;background:var(--bg);display:grid}header img{grid-area:1/1;width:100%;height:clamp(330px,46vw,560px);object-fit:cover;object-position:49% 22%}header .w{grid-area:1/1;margin-block:0;align-self:end;width:100%;position:relative;padding-block:90px 20px}header::after{content:"";grid-area:1/1;align-self:end;height:65%;background:linear-gradient(#0A111000,#0A1110EE 72%,#0A1110)}header .w{z-index:1}h1{font-size:40px;line-height:1.05}header p{margin-top:8px;max-width:62ch}
-.trial{background:var(--ink);color:#0A1110;padding:9px 0;font-size:15px;font-weight:500}
-h2{font-size:21px;margin:26px 0 10px}.dim{color:var(--dim);font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:12px}
-.card{background:var(--panel);border-radius:8px;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;border:2px solid transparent}
-.card.k{border-color:var(--ink)}.card.d{border-color:var(--red)}
-.art{display:block;aspect-ratio:352/184;background:url(cards.webp);background-size:700% 200%}.card.d .art{filter:grayscale(.8) brightness(.75)}
-.nm{padding:8px 10px 10px;line-height:1.3}.nm b{display:block;overflow-wrap:anywhere}.nm span{font-size:14px;color:var(--dim)}
-.two{display:grid;grid-template-columns:1fr 1fr}
-button,select{font:inherit;color:inherit;min-height:46px;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:8px 14px;cursor:pointer}
-.two button{border-radius:0;border-width:1px 0 0;background:#1D302D;font-weight:700}.two button+button{border-left-width:1px}
-.two [data-v=k][aria-pressed=true]{background:var(--ink);color:#0A1110}.two [data-v=d][aria-pressed=true]{background:var(--red);color:#fff}
-button.go{background:var(--ink);color:#0A1110;border-color:var(--ink);font-weight:700}button:disabled{opacity:.45;cursor:default}
-:focus-visible{outline:3px solid #fff;outline-offset:-3px}
-.bar{position:sticky;bottom:0;background:#060B0A;border-top:1px solid var(--line);margin-top:28px;padding:10px 0}.bar .w,.tools{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap}.bar #err{color:#FF8A7A}.bar p{flex:1 1 90px}.bar .w{flex-wrap:nowrap}.bar button{flex:none}
-.tools{margin:16px 0}.tools label{display:flex;gap:8px;align-items:center}
-.row{display:grid;grid-template-columns:96px minmax(0,1fr) 92px;gap:4px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.row .art{border-radius:4px;grid-row:span 2}.row .t{line-height:1.3}.row .t span{color:var(--dim);font-size:14px}.row .r{grid-row:span 2;grid-column:3;grid-row-start:1;text-align:right;font-weight:700;line-height:1.3}.row .r small{display:block;font-weight:400;font-size:13px;color:var(--dim)}
-.row.down .r{color:#FF8A7A}
-.meter{display:flex;height:24px;border-radius:4px;overflow:hidden;font-size:13px;font-weight:700;line-height:24px}.meter i{font-style:normal;padding-inline:6px;overflow:hidden;white-space:nowrap}.meter .a{background:var(--ink);color:#0A1110}.meter .b{background:var(--red);color:#fff;text-align:right}
-#done{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 36px;align-items:center;padding-top:24px}#stage{position:relative;width:min(100%,calc(72vh*.875));aspect-ratio:777/888;overflow:hidden;border-radius:8px;justify-self:center}
+:root{--k:#0B0909;--k2:#181313;--w:#EFE7DA;--dim:#A89E92;--y:#F4B80F;--red:#D9261C;--sl:18px}
+*{box-sizing:border-box;min-width:0;border-radius:0}
+body{margin:0;background:var(--k);color:var(--w);color-scheme:dark;font:16px/1.5 "IBM Plex Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+h1,h2,p{margin:0}h1,h2,.nm b,.stamp,.pc,.fx,#boom b{font-family:"Noto Serif KR",Batang,serif;font-weight:900}
+.w{max-width:1180px;margin:auto}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:disabled{cursor:default}:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+/* 맨 위: 그림을 비스듬히 자르고 단테 코트의 노란 두 줄을 댄다 */
+header{position:relative;background:var(--red);clip-path:polygon(0 0,100% 0,100% calc(100% - 7vw),0 100%)}
+header img{display:block;width:100%;height:clamp(300px,50vw,600px);object-fit:cover;object-position:49% 18%;clip-path:polygon(0 0,100% 0,100% calc(100% - 7vw - 22px),0 calc(100% - 22px))}
+h1{position:absolute;left:max(14px,calc(50vw - 590px));bottom:calc(5vw + 12px);font-size:clamp(68px,15vw,168px);line-height:.95;letter-spacing:-.07em;color:var(--w);text-shadow:.035em .035em 0 var(--red),.06em .06em 0 #000;rotate:-4deg;transform-origin:0 100%}
+.info{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;padding:12px 16px 20px}.info h2{font-size:27px;line-height:1.2;flex-basis:100%}.info p{color:var(--dim)}#note{color:var(--y);font-weight:700}
+/* 인격 한 줄 */
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:4px}
+.grp{margin:30px 16px 8px;font-size:20px}
+.card{position:relative;display:grid;grid-template-columns:47% minmax(0,1fr);min-height:112px;background:var(--k2);overflow:hidden}
+.pic{position:relative;background:var(--c);clip-path:polygon(0 0,100% 0,calc(100% - var(--sl) - 7px) 100%,0 100%)}
+.art{position:absolute;inset:0;background:url(cards.webp);background-size:700% 200%;clip-path:polygon(0 0,calc(100% - 9px) 0,calc(100% - var(--sl) - 16px) 100%,0 100%)}
+.side{display:grid;grid-template-rows:1fr auto}.nm{align-self:center;padding:8px 10px 6px 2px;line-height:1.2}.nm b{display:block;font-size:17px;letter-spacing:-.03em;overflow-wrap:anywhere}.nm span{font-size:14px;color:var(--dim)}
+.two{display:grid;grid-template-columns:1fr 1fr;margin-left:-14px}.two button{min-height:46px;font-weight:700;font-size:17px;background:#2A2221;color:#CFC5B8;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);margin-right:-6px}.two button+button{margin-right:0;clip-path:polygon(9px 0,100% 0,100% 100%,0 100%)}
+.two [data-v=k][aria-pressed=true]{background:var(--y);color:#000}.two [data-v=d][aria-pressed=true]{background:var(--red);color:#fff}
+.stamp{position:absolute;left:23%;top:50%;translate:-50% -50%;rotate:-13deg;padding:0 .16em .06em;font-size:42px;line-height:1.1;border:4px solid;letter-spacing:-.04em;white-space:nowrap;visibility:hidden;background:#0B0909B8}
+.card.k .stamp,.card.d .stamp{visibility:visible;animation:hit .16s ease-in}.card.k .stamp{color:var(--y)}.card.d .stamp{color:#FF4A3D}.card.d .art{filter:grayscale(1) brightness(.6)}.card.d{background:#2B0D0B}
+@keyframes hit{from{scale:2.2;opacity:0}}
+/* 아래 고정 줄 */
+.bar{position:sticky;bottom:0;margin-top:34px;background:#000;border-top:3px solid var(--y);z-index:2}.bar .w{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:stretch}.bar .st{padding:9px 6px 9px 16px;font-size:14px}
+.tick{display:flex;gap:3px;margin-top:5px;max-width:420px}.tick i{flex:1;height:9px;background:#3A3130;transform:skewX(-14deg)}.tick .k{background:var(--y)}.tick .d{background:var(--red)}
+#err{color:#FF7A6E;display:block}#err:empty{display:none}#clr{padding:0 14px;color:var(--dim);text-decoration:underline;text-underline-offset:4px}
+.go{background:var(--y);color:#000;font-weight:700;font-size:19px;min-height:60px;padding:0 24px 0 34px;clip-path:polygon(16px 0,100% 0,100% 100%,0 100%)}.go:disabled{background:#3A3130;color:#8D837A}#clr:disabled{opacity:.4}
+/* 완료와 결과 */
+#done{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 40px;align-items:center;padding:0 0 30px}#dh,#rh{font-size:clamp(50px,11vw,92px);line-height:1;letter-spacing:-.06em}h2:focus{outline:0}
+.txt{padding:0 16px}.txt p{margin-top:10px}.act{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;align-items:center}.act .go{min-height:54px}.lnk{min-height:46px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--red);text-decoration-thickness:3px}
+.rt{padding:26px 16px 16px}.rt p{margin-top:8px}#sum{font-weight:700;color:var(--y)}#rn{color:var(--dim)}
+.row{display:grid;grid-template-columns:36% minmax(0,1fr) auto;background:var(--k2);min-height:88px;position:relative}.row.down{background:#2B0D0B}.row .stamp{visibility:visible;color:#FF4A3D;left:17%;font-size:27px;border-width:3px}.row.down .art{filter:grayscale(1) brightness(.6)}.row .nm b{font-size:16px}
+.row .r{padding:8px 14px 12px 4px;text-align:right;align-self:center;line-height:1.15}.pc{display:block;font-size:29px;letter-spacing:-.05em}.down .pc{color:#FF4A3D}.r small{font-size:13px;color:var(--dim)}
+.meter{position:absolute;left:0;right:0;bottom:0;height:7px;background:#3A3130}.meter i{position:absolute;inset:0 auto 0 0;background:var(--red)}.meter::after{content:"";position:absolute;left:var(--cut);top:-5px;bottom:0;width:3px;background:var(--y)}
+[hidden]{display:none!important}
+@media(min-width:700px){.card{min-height:128px}.nm b{font-size:20px}.stamp{font-size:52px}}
+@media(max-width:700px){#done{grid-template-columns:minmax(0,1fr)}#stage{width:100%!important}}
+@media(prefers-reduced-motion:reduce){.stamp{animation:none!important}}
+#stage{position:relative;width:min(100%,calc(72vh*.875));aspect-ratio:777/888;overflow:hidden;justify-self:center}
 #stage img{position:absolute;inset:0;width:100%;height:100%}#stage .king{transform-origin:50% 100%}#stage .head{inset:auto;left:23.8%;top:9.6%;width:45.05%;height:auto;transform-origin:47.9% 70.5%}
 .fx{position:absolute;opacity:0;font-size:clamp(44px,11vw,84px);line-height:1;color:var(--red);-webkit-text-stroke:10px #fff;paint-order:stroke fill}.f1{left:7%;top:62%;rotate:-14deg}.f2{right:7%;top:12%;rotate:12deg;font-size:clamp(34px,8vw,60px)}
 .play{animation:shake .45s 2.02s linear}.play .king{animation:sit 3.2s both}.play .head{animation:drop 2.4s 2.7s both}.play .fx{animation:pop .7s 2s both}.play .f2{animation-delay:3.08s}
@@ -49,20 +64,14 @@ button.go{background:var(--ink);color:#0A1110;border-color:var(--ink);font-weigh
 @keyframes star{0%{opacity:1;transform:scale(.05)}20%{opacity:1;transform:scale(var(--s,1)) rotate(8deg)}65%{opacity:1;transform:scale(calc(var(--s,1)*.94)) rotate(12deg)}100%{opacity:0;transform:scale(calc(var(--s,1)*1.1)) rotate(16deg)}}
 @keyframes pow{0%{opacity:0;scale:.1;rotate:-20deg}14%{opacity:1;scale:1.25;rotate:-7deg}22%,72%{opacity:1;scale:1;rotate:-7deg}100%{opacity:0;scale:1.3;rotate:-7deg}}
 @media(prefers-reduced-motion:reduce){.play,.play *{animation:none!important}#sit{display:none}}
-#done h2{font-size:44px;line-height:1.05;margin:0 0 10px}h2:focus{outline:0}
-[hidden]{display:none!important}
-@media(max-width:640px){#done{grid-template-columns:minmax(0,1fr)}#done h2{font-size:36px}}
-@media(max-width:520px){.row{grid-template-columns:72px minmax(0,1fr) 76px;column-gap:10px}h1{font-size:34px}}
 </style></head><body>
-<header id="top"><img src="hero.webp" width="1000" height="626" alt="두건 안에 불타는 시계 머리를 한 둠이 두 팔을 벌리고 서 있는 그림"><div class="w"><h1>림틀월드</h1><p>지금 리세티어표의 0티어 인격입니다. 0티어에 남을지 1티어로 내릴지 골라 주세요. 잘 모르는 인격은 비워 두면 됩니다.</p></div></header>
-<p class="trial"><span class="w" id="note" style="display:block">한 사람당 한 번만 투표할 수 있고, 완료하면 바꿀 수 없습니다.</span></p>
+<header id="top"><img src="hero.webp" width="1000" height="626" alt="두건 안에 불타는 시계 머리를 한 둠이 두 팔을 벌리고 서 있는 그림"><h1>림틀월드</h1></header>
 <main class="w">
-<section id="vote"><p class="dim" style="margin-top:16px">투표 기준: 3동기화, 단일 인격 성능, 거던 밖</p><h2>3성 인격</h2><div class="grid" id="g0"></div><h2>발푸르기스의 밤</h2><div class="grid" id="g1"></div></section>
-<section id="done" hidden><div id="stage" role="img" aria-label="신황제 둠이 걸어와 왕좌에 털썩 앉자 불타는 시계 머리가 떨어져 꽂히는 그림"><img src="throne.webp" alt=""><img class="king" src="king.webp" alt=""><img class="head" src="clock.webp" alt=""><b class="fx f1">쿵!</b><b class="fx f2">딸깍</b></div><div><h2 id="dh" tabindex="-1">투표 완료</h2><p id="ds"></p><div class="tools"><button class="go" id="see">결과 보기</button><button id="sit">다시 앉히기</button></div></div></section>
-<section id="res" hidden><h2 id="rh" tabindex="-1">0티어 투표 결과</h2><p class="dim"><span id="rn"></span> 막대의 밝은 쪽이 유지, 빨간 쪽이 강등입니다.</p>
-<div class="tools"><p id="sum"></p><button id="king" hidden>신황제 다시 보기</button></div><div id="rows"></div></section>
+<section id="vote"><div class="info"><h2>0티어, 남길까 내릴까</h2><p>3동기화 / 단일 인격 성능 / 거던 밖</p><p id="note"></p></div><div class="list" id="g0"></div><h2 class="grp">발푸르기스의 밤</h2><div class="list" id="g1"></div></section>
+<section id="done" hidden><div id="stage" role="img" aria-label="신황제 둠이 걸어와 왕좌에 털썩 앉자 불타는 시계 머리가 떨어져 꽂히는 그림"><img src="throne.webp" alt=""><img class="king" src="king.webp" alt=""><img class="head" src="clock.webp" alt=""><b class="fx f1">쿵!</b><b class="fx f2">딸깍</b></div><div class="txt"><h2 id="dh" tabindex="-1">투표 완료</h2><p id="ds"></p><div class="act"><button class="go" id="see">결과 보기</button><button class="lnk" id="sit">다시 앉히기</button></div></div></section>
+<section id="res" hidden><div class="rt"><h2 id="rh" tabindex="-1">0티어 결과</h2><p id="sum"></p><p id="rn"></p><button class="lnk" id="king" hidden>신황제 다시 보기</button></div><div class="list" id="rows"></div></section>
 </main>
-<div class="bar"><div class="w"><p><span id="cnt" role="status"></span> <span id="err" role="alert"></span></p><button id="clr">전부 지우기</button><button class="go" id="go">완료하기</button></div></div>
+<div class="bar"><div class="w"><div class="st"><span id="cnt" role="status"></span><div class="tick" id="tick" aria-hidden="true"></div><span id="err" role="alert"></span></div><button id="clr">초기화</button><button class="go" id="go">완료하기</button></div></div>
 <script type="module">
 import {config as C,items as IT} from './config.js';
 const $=i=>document.getElementById(i),KEY='limtleworld-'+C.round,V='13.5.1';
@@ -71,7 +80,9 @@ let v={},view='vote',voted=false,busy=false,T=null,api;
 try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');IT.forEach((x,i)=>{if(o[i]==='k'||o[i]==='d')v[i]=o[i]})}catch{}
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nm=x=>esc(x.n).replace('::','::<wbr>');
 const art=i=>`background-position:${i%7/6*100}% ${(i/7|0)*100}%`;
-IT.forEach((x,i)=>$(x.w?'g1':'g0').insertAdjacentHTML('beforeend',`<article class="card" data-i="${i}"><span class="art" style="${art(i)}"></span><div class="nm"><b>${nm(x)}</b><span>${x.s}</span></div><div class="two" role="group" aria-label="${esc(x.n)} ${x.s}"><button data-v="k">유지</button><button data-v="d">강등</button></div></article>`));
+const TONE={이상:'#D4E1E8',파우스트:'#FFB1B4',돈키호테:'#FFEF23',료슈:'#CF0000',뫼르소:'#293B95',홍루:'#5BFFDE',히스클리프:'#4E3076',이스마엘:'#FF9500',로쟈:'#820000',싱클레어:'#8B9C15',오티스:'#325339',그레고르:'#69350B'};
+const pic=(x,i)=>`<div class="pic" style="--c:${TONE[x.s]||'#888'}"><span class="art" style="${art(i)}"></span></div>`,name=x=>`<div class="nm"><b>${nm(x)}</b><span>${x.s}</span></div>`;
+IT.forEach((x,i)=>$(x.w?'g1':'g0').insertAdjacentHTML('beforeend',`<article class="card" data-i="${i}">${pic(x,i)}<div class="side">${name(x)}<div class="two" role="group" aria-label="${esc(x.n)} ${x.s}"><button data-v="k">유지</button><button data-v="d">강등</button></div></div><span class="stamp" aria-hidden="true"></span></article>`));
 
 // Firebase: 첫 표를 낼 때만 익명 로그인을 한다.
 function connect(){
@@ -98,13 +109,13 @@ const code=()=>Object.entries(v).map(([i,a])=>a+i);
 const load=c=>{v={};c.forEach(a=>v[a.slice(1)]=a[0])};
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}};
 function paint(){
-  document.querySelectorAll('.card').forEach(c=>{const a=v[c.dataset.i];c.classList.toggle('k',a==='k');c.classList.toggle('d',a==='d');c.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===a);b.disabled=busy})});
+  document.querySelectorAll('.card').forEach(c=>{const a=v[c.dataset.i];c.classList.toggle('k',a==='k');c.classList.toggle('d',a==='d');c.querySelector('.stamp').textContent=a==='d'?'강등':a?'유지':'';c.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===a);b.disabled=busy})});
   const p=Object.values(v),n=p.length,on=view==='vote';
-  $('cnt').textContent=`${IT.length}개 중 ${n}개 선택`;
+  $('cnt').textContent=n?`${n}/${IT.length}`:'모르는 인격은 넘겨도 됨';$('tick').innerHTML=IT.map((_,i)=>`<i class="${v[i]||''}"></i>`).join('');
   $('go').disabled=busy||!n||!C.firebase;$('go').textContent=busy?'보내는 중':'완료하기';$('clr').disabled=busy||!n;
   $('vote').hidden=$('top').hidden=!on;document.querySelector('.bar').hidden=!on;
   $('done').hidden=view!=='done';$('res').hidden=view!=='res';
-  $('ds').textContent=`0티어 ${IT.length}개 중 ${n}개를 골랐어요. 유지 ${p.filter(a=>a==='k').length}개, 강등 ${p.filter(a=>a==='d').length}개입니다.`;
+  $('ds').textContent=`유지 ${p.filter(a=>a==='k').length}, 강등 ${p.filter(a=>a==='d').length}`;
 }
 // 완료 화면 모션. 화면에서만 움직이고 Firebase에는 아무것도 쓰지 않는다.
 let sits=0,timer;
@@ -125,9 +136,9 @@ async function results(){
   try{T=await(await connect()).tally()}catch(e){console.error(e);$('rn').textContent='결과를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.';return}
   const R=IT.map((x,i)=>{const k=T['k'+i]||0,d=T['d'+i]||0,n=k+d;return{x,i,n,p:n?d/n*100:0,down:n>0&&d*100>=C.cut*n}}).sort((a,b)=>b.p-a.p);
   const m=R.filter(r=>r.down).length;
-  $('rn').textContent=`${T.n||0}명이 투표했습니다. 강등이 ${C.cut}% 이상이면 1티어로 내려갑니다. ${closed()?'투표가 끝난 최종 결과입니다.':'아직 투표 중이라 바뀔 수 있습니다.'}`;
-  $('sum').textContent=`강등 ${m}개, 유지 ${R.length-m}개`;
-  $('rows').innerHTML=R.map(({x,i,n,p,down})=>{const q=p.toFixed(1),a=(100-q).toFixed(1),me=v[i];return `<div class="row${down?' down':''}"><span class="art" style="${art(i)}"></span><div class="t"><b>${nm(x)}</b> <span>${x.s}</span></div><div class="meter">${n?`${+a?`<i class="a" style="width:${a}%">${a<15?'&nbsp;':a+'%'}</i>`:''}${+q?`<i class="b" style="width:${q}%">${q<15?'&nbsp;':q+'%'}</i>`:''}`:'아직 표가 없습니다'}</div><div class="r">${n?down?'1티어로':'유지':''}<small>${n}표</small>${voted?`<small>${me?'내 표 '+(me==='k'?'유지':'강등'):'안 고름'}</small>`:''}</div></div>`}).join('');
+  $('rn').textContent=`강등이 ${C.cut}%(노란 눈금)부터 1티어로 내려감`;
+  $('sum').textContent=`${T.n||0}명 투표, ${closed()?'최종':'진행 중'} / 강등 ${m}, 유지 ${R.length-m}`;
+  $('rows').innerHTML=R.map(({x,i,n,p,down})=>{const me=v[i];return `<div class="row${down?' down':''}">${pic(x,i)}${name(x)}<div class="r">${n?`<small>강등</small><b class="pc">${Math.floor(p*10)/10}%</b>`:''}<small>${n?n+'표':'표 없음'}${voted&&me?` / 나는 ${me==='k'?'유지':'강등'}`:''}</small></div>${down?'<span class="stamp">1티어로</span>':''}<div class="meter" style="--cut:${C.cut}%"><i style="width:${p.toFixed(1)}%"></i></div></div>`}).join('');
 }
 async function send(){
   busy=true;$('err').textContent='';paint();
@@ -147,7 +158,8 @@ $('go').addEventListener('click',send);$('see').addEventListener('click',results
 paint();
 if(!C.firebase)$('note').textContent='아직 투표를 열지 않았습니다.';
 else{
-  $('note').textContent+=` 마감은 ${closes.toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'})}입니다.`;
+  const end=new Date(closes-1),f=o=>end.toLocaleString('ko-KR',{timeZone:'Asia/Seoul',...o});
+  $('note').textContent=closed()?'투표 끝':`${f({month:'long',day:'numeric'})} 밤 12시 마감, 1인 1회. 완료하면 못 바꿈`;
   // 이미 투표한 브라우저는 결과로, 마감 뒤에는 모두 결과로
   connect().then(a=>a.mine()).then(c=>{if(c&&!busy&&view==='vote'){load(c);voted=true;results()}else if(closed()&&view==='vote')results()}).catch(e=>{console.error(e);if(closed())results()});
 }
