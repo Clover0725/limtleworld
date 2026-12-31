@@ -15,7 +15,7 @@ export async function actor(el,still){
   gl.useProgram(pr);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
   const uc=gl.getUniformLocation(pr,'cut'),buf=gl.createBuffer(),D=new Float32Array(NX*NY*36);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,D.byteLength,gl.DYNAMIC_DRAW);
   ['p','u','k'].forEach((n,i)=>{const l=gl.getAttribLocation(pr,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,24,i*8)});
-  const load=async f=>{const im=new Image;im.src=f;await im.decode();return upload(im)},upload=im=>{const x=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,x);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+  const load=async f=>{const im=new Image;im.src=f+new URL(import.meta.url).search;await im.decode();return upload(im)},upload=im=>{const x=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,x);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
     for(const [a,b] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b);return x};
   const [king,clock,mahis,hall]=await Promise.all(['king.webp','clock.webp','mahis.webp','throne.webp'].map(load));
   // 만화 효과 그림(연기, 별, 땀)은 여기서 직접 그린다
