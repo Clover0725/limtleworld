@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>림틀월드 전체 표 목록</title>
+<title>림틀월드 매시간 기록</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@900&display=swap">
 <style>
 :root{--k:#0D0B0A;--k2:#1C1715;--w:#EFE5DA;--dim:#ADA095;--y:#F2A23A;--red:#D23A1C}
@@ -12,14 +12,13 @@ form{display:flex;flex-wrap:wrap;gap:8px}input{font:700 20px/1.2 "IBM Plex Sans 
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th{text-align:left;color:var(--dim);font-weight:400;font-size:14px}th,td{padding:7px 14px 7px 0;border-bottom:1px solid #2F2724;vertical-align:top}.n{text-align:right;white-space:nowrap}tr.bad td{background:#5A1A10}#rows td:not(:last-child),#hist td,summary{white-space:nowrap}
 .dna{display:inline-flex;gap:2px;vertical-align:middle}.dna i{width:11px;height:18px;background:#332B28}.dna .k{background:var(--y)}.dna .d{background:var(--red);height:9px;align-self:flex-end}summary{cursor:pointer}details p{font-size:14px}
 </style></head><body><main>
-<h1>전체 표 목록</h1><p><a href="./">림틀월드로 돌아가기</a></p><p id="msg" role="status">불러오는 중</p>
+<h1>매시간 기록</h1><p><a href="./">림틀월드로 돌아가기</a></p><p id="msg" role="status" hidden></p>
 <section id="data" hidden>
 <h2>내 표 찾기</h2><p class="dim">투표할 때 받은 영수증 번호를 넣으면 저장된 내용이 나온다.</p><form id="f"><input id="q" aria-label="영수증 번호" placeholder="ABCD-EFGH-JKMN" autocomplete="off" spellcheck="false" maxlength="20"><button>찾기</button></form><div id="hit" role="status"></div>
 <h2>다시 센 결과</h2><p id="cmp"></p><div class="scroll"><table><thead><tr><th>인격</th><th class="n">유지</th><th class="n">강등</th><th class="n">강등 비율</th><th>판정</th></tr></thead><tbody id="res"></tbody></table></div>
 <h2>표 목록</h2><p class="dim">시각은 분까지만 적었고, 같은 분에 들어온 표는 영수증 번호순이다. <span class="dna" aria-hidden="true"><i class="k"></i></span> 유지 <span class="dna" aria-hidden="true"><i class="d"></i></span> 강등 <span class="dna" aria-hidden="true"><i></i></span> 몰?루</p>
 <div class="scroll"><table><thead><tr><th>시각</th><th>영수증</th><th>고른 내용</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<section><h2>매시간 기록</h2><p>GitHub가 매시간 집계를 자동으로 읽어 남긴다. 몇 분에서 수십 분 늦거나 빠질 수 있어서 실제로 읽은 시각을 적는다.</p><p id="hs"></p><div class="scroll"><table><thead><tr><th>읽은 시각</th><th class="n">투표한 사람</th><th class="n">늘어난 수</th><th></th></tr></thead><tbody id="hist"></tbody></table></div><p><a href="https://github.com/Clover0725/limtleworld/commits/record/history.jsonl">GitHub에서 인격별 숫자까지 든 원본 기록 보기</a></p></section>
-<section><h2>이 목록으로 알 수 있는 것</h2><p>누가 표를 지우거나 바꾸면, 그 표를 낸 사람이 영수증 번호로 알아챌 수 있다.</p><p>가짜 표를 새로 넣었는지까지는 이 목록만으로 알 수 없다. 표가 들어온 시각을 보고 짐작할 수 있을 뿐이다.</p><p class="dim">이름, IP, 계정은 처음부터 저장하지 않는다.</p></section>
+<section><h2 id="hh" hidden>시간별 투표 수</h2><p id="hs"></p><div class="scroll"><table><thead><tr><th>읽은 시각</th><th class="n">투표한 사람</th><th class="n">늘어난 수</th><th></th></tr></thead><tbody id="hist"></tbody></table></div></section>
 </main><script type="module">
 import {config as C,items as IT} from './config.js?v=71729efd';
 import {judge} from './admin.js?v=71729efd';
@@ -30,7 +29,8 @@ const words=c=>[['유지','k'],['강등','d']].map(([w,x])=>{const L=c.filter(a=
 const norm=s=>s.toUpperCase().replace(/[IL]/g,'1').replace(/O/g,'0').replace(/[^0-9A-Z]/g,'').replace(/(.{4})(?=.)/g,'$1-');
 const codes=new Set(IT.flatMap((_,i)=>['k'+i,'d'+i]));
 async function run(){
-  if(Date.now()<new Date(C.closes)){$('msg').textContent='1월 8일 0시 투표가 끝난 뒤에 공개한다. 그 전에는 표를 보여 주지 않는다.';return}
+  if(Date.now()<new Date(C.closes))return; // 마감 전에는 매시간 기록만 보인다
+  $('msg').hidden=$('hh').hidden=false;$('msg').textContent='불러오는 중';
   const r=await fetch('./votes.json',{cache:'no-cache'});
   if(r.status===404){$('msg').textContent='투표가 끝났다. 목록을 준비하는 중이다.';return}
   const j=await r.json();if(j.round!==C.round)throw Error('round');
@@ -48,9 +48,9 @@ async function history(){
   const r=await fetch('https://raw.githubusercontent.com/Clover0725/limtleworld/record/history.jsonl');if(!r.ok)throw Error(r.status);
   const H=(await r.text()).split('\n').filter(Boolean).map(x=>JSON.parse(x)),keys=['n',...codes];
   const L=H.map((h,i)=>({t:Date.parse(h.at)/60000,n:+h.n,up:i?h.n-H[i-1].n:null,down:i>0&&keys.some(k=>(+h[k]||0)<(+H[i-1][k]||0))}));
-  const d=L.filter(x=>x.down).length;$('hs').textContent=L.length?`기록 ${L.length}번, 숫자가 줄어든 적 ${d?d+'번':'없음'}`:'아직 기록이 없다.';
+  $('hs').textContent=L.length?'':'아직 기록이 없다.';
   $('hist').innerHTML=L.reverse().map(x=>`<tr class="${x.down?'bad':''}"><td>${when(x.t)}</td><td class="n">${x.n}</td><td class="n">${x.up==null?'-':x.up>0?'+'+x.up:x.up}</td><td>${x.down?'숫자가 줄었음':''}</td></tr>`).join('');
 }
-history().catch(e=>{console.error(e);$('hs').textContent='기록을 불러오지 못했다. 아래 원본에서 볼 수 있다.'});
+history().catch(e=>{console.error(e);$('hs').textContent='기록을 불러오지 못했다. 잠시 뒤 새로고침해 주세요.'});
 run().catch(e=>{console.error(e);$('msg').textContent='목록을 불러오지 못했다. 잠시 뒤 새로고침해 주세요.'});
 </script></body></html>
